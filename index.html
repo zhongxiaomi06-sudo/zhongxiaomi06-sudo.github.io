@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ashley AI 作品集 · Hackathon 审核入口</title>
+  <meta name="description" content="Ashley 的 AI 产品与项目集合，包含 Agent、创作者工具、游戏、招聘系统与 0G 隐私计算 demo，支持在线体验。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #111827;
+      --card-hover: #1a2236;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --success: #34d399;
+      --warn: #fbbf24;
+      --tag: rgba(56, 189, 248, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hero {
+      text-align: center;
+      padding: 4rem 1rem 2.5rem;
+      background: radial-gradient(ellipse at top, rgba(56,189,248,0.12), transparent 60%);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin: 0 0 0.75rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); max-width: 640px; margin: 0 auto 1.5rem; font-size: 1.05rem; }
+    .meta { display: inline-flex; gap: 1rem; flex-wrap: wrap; justify-content: center; color: var(--muted); font-size: 0.9rem; }
+    .meta span { background: var(--card); padding: 0.35rem 0.85rem; border-radius: 999px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
+    .section-title { font-size: 1.4rem; margin: 2.5rem 0 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.25rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 1rem;
+      padding: 1.35rem;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      display: flex; flex-direction: column;
+    }
+    .card:hover { background: var(--card-hover); border-color: rgba(56,189,248,0.35); transform: translateY(-2px); }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.6rem; }
+    .card h3 { margin: 0; font-size: 1.15rem; }
+    .status {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .status.live { background: rgba(52, 211, 153, 0.15); color: var(--success); }
+    .status.tunnel { background: rgba(251, 191, 36, 0.15); color: var(--warn); }
+    .status.describe { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
+    .card p { color: var(--muted); margin: 0 0 0.9rem; font-size: 0.95rem; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .tag { background: var(--tag); color: var(--accent); font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 999px; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.85rem; font-weight: 500;
+      padding: 0.45rem 0.85rem; border-radius: 0.5rem;
+      background: rgba(56, 189, 248, 0.12); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: rgba(56, 189, 248, 0.22); text-decoration: none; }
+    .btn.primary { background: var(--accent); color: #0b0f19; }
+    .btn.primary:hover { background: #7dd3fc; }
+    .notice {
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.2);
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 3rem 1rem; border-top: 1px solid rgba(148,163,184,0.1); }
+    @media (max-width: 640px) {
+      .hero { padding: 2.5rem 1rem 1.5rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>Ashley AI 作品集</h1>
+    <p>面向黑客松与项目审核的统一入口。以下项目涵盖 Agent、创作者工具、实时游戏、招聘系统、隐私计算与桌面宠物，点击即可体验或查看说明。</p>
+    <div class="meta">
+      <span>🚀 在线体验优先</span>
+      <span>🛠 开箱即用</span>
+      <span>🤝 协作项目计入</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice">
+      <strong>链接说明：</strong>
+      <span class="status live">永久在线</span> 为 GitHub Pages 静态部署，长期可用；
+      <span class="status tunnel">临时隧道</span> 为 cloudflared 本地服务公网映射，当前会话可用，断开即失效；
+      <span class="status describe">项目说明</span> 为非 Web 可部署项目（浏览器插件 / 桌面 App / 3D 场景）的文字与截图介绍。
+    </div>
+
+    <h2 class="section-title">🎯 核心 AI 产品</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="card-header">
+          <h3>妙喵教学</h3>
+          <span class="status live">永久在线</span>
+        </div>
+        <p>面向视频博主的宠物 Agent，支持视频问答、分步学习与播放进度追踪，是创作者私域粉丝的互动入口。</p>
+        <div class="tags"><span class="tag">AI Agent</span><span class="tag">视频 RAG</span><span class="tag">创作者工具</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://zhongxiaomi06-sudo.github.io/miaomiao-tutor/" target="_blank">体验前端</a>
+          <a class="btn" href="https://big-narrative-yea-fusion.trycloudflare.com/docs" target="_blank">API 文档</a>
+          <a class="btn" href="https://github.com/zhongxiaomi06-sudo/miaomiao-tutor" target="_blank">源码</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3>VibePPT</h3>
+          <span class="status live">永久在线</span>
+        </div>
+        <p>一句话生成 PPT 的 AI 工具，输入主题自动产出大纲、配图与可编辑幻灯片，适合快速演讲与方案展示。</p>
+        <div class="tags"><span class="tag">AIGC</span><span class="tag">PPT 生成</span><span class="tag">React</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://zhongxiaomi06-sudo.github.io/vibe_ppt_zxm12138/" target="_blank">立即体验</a>
+          <a class="btn" href="https://github.com/zhongxiaomi06-sudo/vibe_ppt_zxm12138" target="_blank">源码</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3>仙书 TTS 叙事游戏</h3>
+          <span class="status live">永久在线</span>
+        </div>
+        <p>以 TTS 语音驱动的中文叙事冒险游戏，融合剧情分支与角色配音，探索 AI 语音在互动叙事中的应用。</p>
+        <div class="tags"><span class="tag">TTS</span><span class="tag">叙事游戏</span><span class="tag">Web</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://zhongxiaomi06-sudo.github.io/xianshu-game-tts/" target="_blank">开始游戏</a>
+          <a class="btn" href="https://github.com/zhongxiaomi06-sudo/xianshu-game-tts" target="_blank">源码</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3>MAOE 技能工作流引擎</h3>
+          <span class="status tunnel">临时隧道</span>
+        </div>
+        <p>Multi-Agent Dynamic Orchestration Engine：输入目标后自动解析、评估、路由、执行与质量自评的 Agent 编排引擎。</p>
+        <div class="tags"><span class="tag">Multi-Agent</span><span class="tag">Orchestration</span><span class="tag">FastAPI</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://spirituality-intimate-allocation-manner.trycloudflare.com" target="_blank">体验 Demo</a>
+          <a class="btn" href="https://github.com/zhongxiaomi06-sudo/maoe" target="_blank">源码</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3>智慧分身 smart-clone-0g</h3>
+          <span class="status describe">项目说明</span>
+        </div>
+        <p>隐私优先的个人记忆与对话系统，集成 0G Compute Network 可验证推理，参与 0G Hackathon 赛道 2。</p>
+        <div class="tags"><span class="tag">0G</span><span class="tag">隐私计算</span><span class="tag">Memory OS</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/zhongxiaomi06-sudo/smart-clone-0g" target="_blank">查看项目</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3>小雅桌面宠物</h3>
+          <span class="status describe">项目说明</span>
+        </div>
+        <p>macOS 桌面宠物应用，支持 Gonka Router 模型对话与趣味交互，需 macOS 环境构建分发 DMG。</p>
+        <div class="tags"><span class="tag">桌面 App</span><span class="tag">macOS</span><span class="tag">AI 陪伴</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/zhongxiaomi06-sudo/xiaoya-desktop-pet" target="_blank">查看项目</a>
+        </div>
+      </article>
+    </div>
+
+    <h2 class="section-title">🎮 实时互动与工具</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="card-header">
+          <h3>Subnet 实时网页游戏</h3>
+          <span class="status tunnel">临时隧道</span>
+        </div>
+        <p>Express + Socket.IO 实时多人在线网页游戏，支持房间创建、即时同步与对战，当前以本地服务器+公网隧道方式运行。</p>
+        <div class="tags"><span class="tag">Socket.IO</span><span class="tag">实时游戏</span><span class="tag">TypeScript</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://deserve-iso-void-students.trycloudflare.com" target="_blank">进入游戏</a>
+          <a class="btn" href="https://github.com/zhongxiaomi06-sudo/submet" target="_blank">源码</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3>OT Plugin 浏览器插件</h3>
+          <span class="status describe">项目说明</span>
+        </div>
+        <p>浏览器插件 + 云端摄入网关，用于私有化采集网页内容并同步至个人记忆仓库，Chrome MV3 架构。</p>
+        <div class="tags"><span class="tag">Chrome Extension</span><span class="tag">隐私</span><span class="tag">数据摄入</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/zhongxiaomi06-sudo/ot-plugin" target="_blank">查看项目</a>
+        </div>
+      </article>
+    </div>
+
+    <h2 class="section-title">💼 招聘与数据系统</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="card-header">
+          <h3>TalentMatch 猎头智能匹配</h3>
+          <span class="status live">永久在线</span>
+        </div>
+        <p>FastAPI + React 的猎头简历解析与 JD-候选人匹配系统，集成规则引擎与 XGBoost 混合评分、飞书 Bot。</p>
+        <div class="tags"><span class="tag">招聘系统</span><span class="tag">FastAPI</span><span class="tag">XGBoost</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://zhongxiaomi06-sudo.github.io/talentmatch/" target="_blank">体验前端</a>
+          <a class="btn" href="https://github.com/zhongxiaomi06-sudo/talentmatch" target="_blank">源码</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3>job-h5 移动端招聘</h3>
+          <span class="status describe">项目说明</span>
+        </div>
+        <p>移动端岗位浏览、意向提交与猎头 JD 发布 H5，面向求职者与猎头的轻量招聘入口。</p>
+        <div class="tags"><span class="tag">H5</span><span class="tag">移动招聘</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/zhongxiaomi06-sudo/job-h5" target="_blank">查看项目</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3>AI Recruit Router</h3>
+          <span class="status describe">项目说明</span>
+        </div>
+        <p>招聘流程路由与 Agent 调度实验，探索多 Agent 在猎头业务中的任务分派。</p>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/zhongxiaomi06-sudo/ai-recruit-router" target="_blank">查看项目</a>
+        </div>
+      </article>
+    </div>
+
+    <h2 class="section-title">📝 博客与内容</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="card-header">
+          <h3>Ashley Blog</h3>
+          <span class="status live">永久在线</span>
+        </div>
+        <p>AI 驱动成长日志与个人博客，记录产品开发、技术探索与黑客松经历。</p>
+        <div class="tags"><span class="tag">博客</span><span class="tag">Astro/Hexo</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://200141.xin" target="_blank">访问博客</a>
+          <a class="btn" href="https://github.com/zhongxiaomi06-sudo/ashley-blog" target="_blank">源码</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h3>usmexcan-worldcup-2026</h3>
+          <span class="status describe">项目说明</span>
+        </div>
+        <p>2026 世界杯相关场景与内容生成实验项目，包含场景贴图生成与验证工作流。</p>
+        <div class="tags"><span class="tag">AIGC</span><span class="tag">3D/场景</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/zhongxiaomi06-sudo/usmexcan-worldcup-2026" target="_blank">查看项目</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>由 Ashley 构建 · 用于黑客松与项目审核 · 协作项目与贡献均计入作品</p>
+    <p><a href="https://github.com/zhongxiaomi06-sudo">GitHub Profile</a></p>
+  </footer>
+</body>
+</html>
