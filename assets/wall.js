@@ -41,7 +41,12 @@
     const a = document.createElement("a");
     a.href = `project.html?p=${p.id}`;
     a.setAttribute("aria-label", `${p.title} ${p.cn} — 查看详情`);
-    a.innerHTML = posterHTML(p);
+    /* 正面海报 + 背板(旋转海报架从背后看的样子) */
+    a.innerHTML = posterHTML(p) + `
+      <div class="poster-back" style="--pbg:${p.palette.bg};--pfg:${p.palette.fg};--pac:${p.palette.accent}">
+        <span class="pb-glyph" aria-hidden="true">${p.glyph}</span>
+        <span class="pb-name">${p.title}</span>
+      </div>`;
     a.addEventListener("click", (e) => {
       if (i !== frontIdx) {
         e.preventDefault();
@@ -84,7 +89,7 @@
   /* ---------- 布局 ---------- */
   function layout() {
     const vw = window.innerWidth;
-    posterW = Math.max(148, Math.min(248, vw * 0.17));
+    posterW = Math.max(150, Math.min(260, vw * 0.185));
     document.documentElement.style.setProperty("--pw", posterW + "px");
     R = (posterW / 2 + 18) / Math.tan(Math.PI / N);
     slots.forEach((s, i) => {
@@ -124,8 +129,13 @@
     for (let i = 0; i < N; i++) {
       const rel = norm(angle + i * STEP);
       const c = Math.cos((rel * Math.PI) / 180);
-      const dim = 0.3 + 0.7 * Math.pow(Math.max(0, c), 1.35);
-      slots[i].firstChild.style.setProperty("--dim", dim.toFixed(3));
+      /* 正面:侧面不衰到底,让墙的两翼始终可读 */
+      const dim = 0.38 + 0.62 * Math.pow(Math.max(0, c), 1.15);
+      /* 背板:转到背面时亮起,补住环形墙的后半圈 */
+      const dimBack = 0.3 + 0.55 * Math.pow(Math.max(0, -c), 1.3);
+      const anchor = slots[i].firstChild;
+      anchor.style.setProperty("--dim", dim.toFixed(3));
+      anchor.style.setProperty("--dim-b", dimBack.toFixed(3));
       const a = Math.abs(rel);
       if (a < bestAbs) {
         bestAbs = a;
