@@ -84,7 +84,7 @@
   /* ---------- 布局 ---------- */
   function layout() {
     const vw = window.innerWidth;
-    posterW = Math.max(148, Math.min(230, vw * 0.17));
+    posterW = Math.max(148, Math.min(248, vw * 0.17));
     document.documentElement.style.setProperty("--pw", posterW + "px");
     R = (posterW / 2 + 18) / Math.tan(Math.PI / N);
     slots.forEach((s, i) => {

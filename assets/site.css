@@ -102,7 +102,7 @@ a { color: inherit; }
   font-family: var(--serif); font-weight: 900;
   font-size: clamp(9rem, 23vw, 21rem);
   letter-spacing: 0.08em; white-space: nowrap;
-  color: rgba(236, 229, 211, 0.05);
+  color: rgba(236, 229, 211, 0.066);
   user-select: none; pointer-events: none;
   opacity: 0; transition: opacity 2s ease 0.5s;
 }
@@ -137,7 +137,7 @@ a { color: inherit; }
 .theater.on .scene { opacity: 1; }
 .scene.dragging { cursor: grabbing; }
 .ring {
-  position: absolute; left: 50%; top: 45%;
+  position: absolute; left: 50%; top: 46.5%;
   width: 0; height: 0;
   transform-style: preserve-3d;
 }
@@ -153,6 +153,8 @@ a { color: inherit; }
   filter: brightness(var(--dim, 1));
   transition: filter 0.12s linear, transform 0.35s ease;
   -webkit-tap-highlight-color: transparent;
+  /* 大厅抛光地面倒影 */
+  -webkit-box-reflect: below 12px linear-gradient(transparent 62%, rgba(0, 0, 0, 0.16));
 }
 .slot.is-front a { filter: brightness(1.1); transform: scale(1.045); }
 .slot.is-front .poster {
@@ -173,7 +175,9 @@ a { color: inherit; }
     radial-gradient(ellipse 130% 80% at 50% -12%, color-mix(in srgb, var(--pfg) 16%, transparent), transparent 58%),
     linear-gradient(172deg, color-mix(in srgb, var(--pbg) 90%, #fff 3%), var(--pbg) 55%, #050403 135%);
   border: 1px solid color-mix(in srgb, var(--pfg) 20%, transparent);
-  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.6);
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.6),
+    0 0 34px color-mix(in srgb, var(--pfg) 9%, transparent); /* 灯箱微光 */
   backface-visibility: hidden;
 }
 /* 统一:内框发丝线,让所有海报像一张张印刷品 */
@@ -211,6 +215,21 @@ a { color: inherit; }
   padding: 0.3em 0.55em; border-radius: 2px; line-height: 1;
 }
 .st-text { opacity: 0.75; border-style: dashed; }
+
+/* 真·演职员字幕块(Univers 39 式细长压缩体,导演永远最后) */
+.billing {
+  position: absolute; left: 0.9em; right: 0.9em; bottom: 0.8em; z-index: 4;
+  font-family: "Oswald", var(--sans);
+  font-weight: 300;
+  font-size: 0.47em;
+  letter-spacing: 0.1em;
+  line-height: 1.55;
+  text-align: center;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--pac) 66%, transparent);
+}
+.billing .b-dim { opacity: 0.5; }
+.pa-file .billing { color: rgba(59, 48, 28, 0.66); }
 .pc-credit {
   display: flex; justify-content: space-between; gap: 0.5em;
   font-size: 0.58em; letter-spacing: 0.18em;
@@ -229,15 +248,14 @@ a { color: inherit; }
   user-select: none;
 }
 .pg-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 3; }
-.pg-bottom { position: relative; z-index: 3; }
+.pg-bottom { position: relative; z-index: 3; margin-bottom: 2.2em; }
 .pg-title {
   font-family: var(--serif); font-weight: 900;
   font-size: 1.5em; letter-spacing: 0.06em; line-height: 1.25;
   color: #f4efe2;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
 }
-.pg-cn { font-size: 0.74em; letter-spacing: 0.22em; color: var(--pac); margin: 0.4em 0 0.7em; }
-.pa-giant .pc-credit { border-top: 1px solid color-mix(in srgb, var(--pfg) 20%, transparent); padding-top: 0.6em; }
+.pg-cn { font-size: 0.74em; letter-spacing: 0.22em; color: var(--pac); margin-top: 0.4em; }
 
 /* — 竖排式 — */
 .pa-vert { padding: 1em 0.95em; }
@@ -263,33 +281,30 @@ a { color: inherit; }
   color: color-mix(in srgb, var(--pfg) 18%, transparent);
   user-select: none;
 }
-.pv-bottom { position: absolute; left: 0.95em; right: 0.95em; bottom: 0.95em; z-index: 3; }
-.pv-bottom .pc-credit { border-top: 1px solid color-mix(in srgb, var(--pfg) 20%, transparent); padding-top: 0.6em; }
 
 /* — 留白式 — */
 .pa-space { display: flex; flex-direction: column; padding: 1em 0.95em; }
 .ps-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 3; }
 .ps-arc {
-  position: absolute; left: 50%; top: 30%;
-  width: 7.6em; height: 7.6em;
+  position: absolute; left: 50%; top: 28%;
+  width: 8.6em; height: 8.6em;
   transform: translateX(-50%);
   border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--pfg) 42%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pfg) 48%, transparent);
   -webkit-mask: linear-gradient(200deg, #000 30%, transparent 68%);
   mask: linear-gradient(200deg, #000 30%, transparent 68%);
 }
 .ps-glyph {
-  position: absolute; left: 50%; top: 34%;
+  position: absolute; left: 50%; top: 32%;
   transform: translateX(-50%);
   font-family: var(--serif); font-weight: 900;
-  font-size: 2.6em;
-  color: color-mix(in srgb, var(--pfg) 52%, transparent);
+  font-size: 3.4em;
+  color: color-mix(in srgb, var(--pfg) 62%, transparent);
   user-select: none;
 }
-.ps-bottom { margin-top: auto; text-align: center; position: relative; z-index: 3; }
+.ps-bottom { margin-top: auto; margin-bottom: 2.2em; text-align: center; position: relative; z-index: 3; }
 .ps-title { font-family: var(--serif); font-weight: 900; font-size: 1.3em; letter-spacing: 0.1em; color: #f4efe2; }
-.ps-cn { font-size: 0.68em; letter-spacing: 0.24em; color: var(--pac); margin: 0.45em 0 0.8em; }
-.pa-space .pc-credit { border-top: 1px solid color-mix(in srgb, var(--pfg) 18%, transparent); padding-top: 0.6em; }
+.ps-cn { font-size: 0.68em; letter-spacing: 0.24em; color: var(--pac); margin-top: 0.45em; }
 
 /* — 档案式(牛皮纸卷宗) — */
 .pa-file {
@@ -324,7 +339,7 @@ a { color: inherit; }
 .pf-stamp { display: flex; gap: 0.5em; margin-top: 1.1em; transform: rotate(-7deg); transform-origin: left center; }
 .pf-stamp .seal-hot { color: var(--cinnabar-2); border-width: 2px; }
 .pf-stamp .seal { box-shadow: none; }
-.pf-cn { margin-top: 1em; font-size: 0.7em; letter-spacing: 0.2em; color: #4a3f28; position: relative; z-index: 3; }
+.pf-cn { margin: 1em 0 2.2em; font-size: 0.7em; letter-spacing: 0.2em; color: #4a3f28; position: relative; z-index: 3; }
 .pa-file .role-tag, .pa-file .st-text { color: #6b5c3d; border-color: rgba(59, 48, 28, 0.4); }
 
 /* — 胶卷式 — */
@@ -360,7 +375,6 @@ a { color: inherit; }
   color: #f4efe2;
   text-shadow: 0 0 0.5em color-mix(in srgb, var(--pfg) 40%, transparent);
 }
-.pt-bottom { margin-top: auto; padding: 0.7em 0.25em 0; }
 
 /* ---------- 场次信息条(放映厅底部) ---------- */
 .program-bar {

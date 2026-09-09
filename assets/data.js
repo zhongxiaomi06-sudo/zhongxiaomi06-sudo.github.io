@@ -589,7 +589,11 @@ function posterHTML(p, extraClass = "") {
   const st = p.status === "live"
     ? `<span class="seal seal-hot">热映</span>`
     : `<span class="st-text">${STATUS_LABEL[p.status] || ""}</span>`;
-  const credit = `<div class="pc-credit"><span>ZHONG XIAOMI PICTURES</span><span>${p.year}</span></div>`;
+  /* 真·演职员字幕块:出品→制片→领衔→技术阵容→类型→导演(永远最后) */
+  const billing = `
+    <div class="billing">
+      ZHONG XIAOMI PICTURES <span class="b-dim">出品</span>&nbsp;&nbsp;钟笑咪 <span class="b-dim">作品</span>&nbsp;&nbsp;<span class="b-dim">领衔</span> ${p.role}&nbsp;&nbsp;<span class="b-dim">技术阵容</span> ${p.stack.slice(0, 4).join(" / ")}&nbsp;&nbsp;<span class="b-dim">类型</span> ${p.genre}&nbsp;&nbsp;<span class="b-dim">年份</span> ${p.year}&nbsp;&nbsp;<span class="b-dim">导演</span> 钟笑咪
+    </div>`;
 
   let inner = "";
   if (p.art === "giant") {
@@ -599,15 +603,13 @@ function posterHTML(p, extraClass = "") {
       <div class="pg-bottom">
         <div class="pg-title">${p.title}</div>
         <div class="pg-cn">${p.cn}</div>
-        ${credit}
       </div>`;
   } else if (p.art === "vert") {
     inner = `
       <div class="pv-top">${seal}${st}</div>
       <div class="pv-title">${p.title}</div>
       <div class="pv-cn">${p.cn}</div>
-      <div class="pv-glyph" aria-hidden="true">${p.glyph}</div>
-      <div class="pv-bottom">${credit}</div>`;
+      <div class="pv-glyph" aria-hidden="true">${p.glyph}</div>`;
   } else if (p.art === "space") {
     inner = `
       <div class="ps-top">${seal}${st}</div>
@@ -616,7 +618,6 @@ function posterHTML(p, extraClass = "") {
       <div class="ps-bottom">
         <div class="ps-title">${p.title}</div>
         <div class="ps-cn">${p.cn}</div>
-        ${credit}
       </div>`;
   } else if (p.art === "file") {
     inner = `
@@ -636,9 +637,8 @@ function posterHTML(p, extraClass = "") {
         <div class="pt-frame"><span>${p.title}</span></div>
         <div class="pt-frame pt-main"><span>${p.glyph}</span></div>
         <div class="pt-frame"><span>${p.cn}</span></div>
-      </div>
-      <div class="pt-bottom">${credit}</div>`;
+      </div>`;
   }
 
-  return `<div class="poster pa-${p.art} ${extraClass}" style="--pbg:${p.palette.bg};--pfg:${p.palette.fg};--pac:${p.palette.accent}">${inner}</div>`;
+  return `<div class="poster pa-${p.art} ${extraClass}" style="--pbg:${p.palette.bg};--pfg:${p.palette.fg};--pac:${p.palette.accent}">${inner}${billing}</div>`;
 }
