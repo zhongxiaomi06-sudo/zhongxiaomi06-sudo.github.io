@@ -21,6 +21,7 @@ const SITE = {
 const PROJECTS = [
   {
     id: "brainx",
+    art: "file",
     title: "Brain X",
     cn: "猎头职位决策工作台",
     year: "2026",
@@ -59,6 +60,7 @@ const PROJECTS = [
 
   {
     id: "xianshu",
+    art: "giant",
     title: "《献书》",
     cn: "AI 驱动互动叙事游戏",
     year: "2025",
@@ -98,6 +100,7 @@ const PROJECTS = [
 
   {
     id: "a-igent",
+    art: "space",
     title: "a-igent",
     cn: "AI 交互式教程系统",
     year: "2025",
@@ -129,6 +132,7 @@ const PROJECTS = [
 
   {
     id: "hackathon",
+    art: "giant",
     title: "宁波 AI 黑客松",
     cn: "企业定制化赛事 · 发起人",
     year: "2025–26",
@@ -160,6 +164,7 @@ const PROJECTS = [
 
   {
     id: "my-memory",
+    art: "vert",
     title: "记忆中枢",
     cn: "跨平台 AI 记忆基础设施",
     year: "2025–26",
@@ -194,6 +199,7 @@ const PROJECTS = [
 
   {
     id: "submet",
+    art: "space",
     title: "Subnet:暗流",
     cn: "Bittensor 策略博弈游戏",
     year: "2025",
@@ -227,6 +233,7 @@ const PROJECTS = [
 
   {
     id: "xianjian",
+    art: "vert",
     title: "弦间",
     cn: "AI 吉他陪练",
     year: "2026",
@@ -257,6 +264,7 @@ const PROJECTS = [
 
   {
     id: "miaomiao",
+    art: "strip",
     title: "妙喵教学",
     cn: "视频博主的宠物 Agent",
     year: "2026",
@@ -287,6 +295,7 @@ const PROJECTS = [
 
   {
     id: "talentmatch",
+    art: "file",
     title: "TalentMatch",
     cn: "猎头智能匹配系统",
     year: "2026",
@@ -318,6 +327,7 @@ const PROJECTS = [
 
   {
     id: "smart-clone-0g",
+    art: "space",
     title: "智慧分身",
     cn: "Memory OS × 0G 可验证推理",
     year: "2026",
@@ -348,6 +358,7 @@ const PROJECTS = [
 
   {
     id: "maoe",
+    art: "file",
     title: "MAOE",
     cn: "Skill 工作流编译与调度引擎",
     year: "2026",
@@ -378,6 +389,7 @@ const PROJECTS = [
 
   {
     id: "nietzsche",
+    art: "giant",
     title: "尼采数字分身",
     cn: "命运推演 · 电影卡片流",
     year: "2026",
@@ -408,6 +420,7 @@ const PROJECTS = [
 
   {
     id: "vibe-ppt",
+    art: "strip",
     title: "VibePPT",
     cn: "AI PPT 生成工具",
     year: "2025",
@@ -438,6 +451,7 @@ const PROJECTS = [
 
   {
     id: "eazo",
+    art: "strip",
     title: "Eazo 矩阵",
     cn: "互动小程序系列交付",
     year: "2026",
@@ -483,6 +497,7 @@ const PROJECTS = [
 
   {
     id: "xiaoya",
+    art: "space",
     title: "小雅",
     cn: "macOS 桌面宠物",
     year: "2026",
@@ -512,6 +527,7 @@ const PROJECTS = [
 
   {
     id: "workshop",
+    art: "vert",
     title: "AIGC Workshop",
     cn: "× Emerge甬现 高校社群",
     year: "2025",
@@ -563,25 +579,66 @@ const ORG = [
 const STATUS_LABEL = { live: "正在热映", repo: "源码典藏", doc: "剧本档案" };
 const ROLE_LABEL = { director: "导演 · 主导", producer: "监制", writer: "编剧", co: "联合出品" };
 
-/* 海报 DOM(首页墙与详情页共用) */
+/* 海报 DOM(首页墙与详情页共用)— 五种构图原型:
+   giant 巨字式 / vert 竖排式 / space 留白式 / file 档案式 / strip 胶卷式 */
 function posterHTML(p, extraClass = "") {
-  const s = STATUS_LABEL[p.status] || "";
-  return `
-  <div class="poster ${extraClass}" style="--pbg:${p.palette.bg};--pfg:${p.palette.fg};--pac:${p.palette.accent}">
-    <div class="poster-noise"></div>
-    <div class="poster-glyph" aria-hidden="true">${p.glyph}</div>
-    <div class="poster-top">
-      <span class="poster-role">${ROLE_LABEL[p.roleType] || ""}</span>
-      <span class="poster-status st-${p.status}">${s}</span>
-    </div>
-    <div class="poster-mid">
-      <div class="poster-title">${p.title}</div>
-      <div class="poster-cn">${p.cn}</div>
-    </div>
-    <div class="poster-credits">
-      <span>${SITE.studio} 呈现</span>
-      <span>${p.genre} · ${p.year}</span>
-      <span class="poster-cast">领衔 ${p.role}</span>
-    </div>
-  </div>`;
+  const no = String(PROJECTS.indexOf(p) + 1).padStart(2, "0");
+  const seal = p.roleType === "director"
+    ? `<span class="seal">主导</span>`
+    : `<span class="role-tag">${ROLE_LABEL[p.roleType] || ""}</span>`;
+  const st = p.status === "live"
+    ? `<span class="seal seal-hot">热映</span>`
+    : `<span class="st-text">${STATUS_LABEL[p.status] || ""}</span>`;
+  const credit = `<div class="pc-credit"><span>ZHONG XIAOMI PICTURES</span><span>${p.year}</span></div>`;
+
+  let inner = "";
+  if (p.art === "giant") {
+    inner = `
+      <div class="pg-glyph" aria-hidden="true">${p.glyph}</div>
+      <div class="pg-top">${seal}${st}</div>
+      <div class="pg-bottom">
+        <div class="pg-title">${p.title}</div>
+        <div class="pg-cn">${p.cn}</div>
+        ${credit}
+      </div>`;
+  } else if (p.art === "vert") {
+    inner = `
+      <div class="pv-top">${seal}${st}</div>
+      <div class="pv-title">${p.title}</div>
+      <div class="pv-cn">${p.cn}</div>
+      <div class="pv-glyph" aria-hidden="true">${p.glyph}</div>
+      <div class="pv-bottom">${credit}</div>`;
+  } else if (p.art === "space") {
+    inner = `
+      <div class="ps-top">${seal}${st}</div>
+      <div class="ps-arc" aria-hidden="true"></div>
+      <div class="ps-glyph" aria-hidden="true">${p.glyph}</div>
+      <div class="ps-bottom">
+        <div class="ps-title">${p.title}</div>
+        <div class="ps-cn">${p.cn}</div>
+        ${credit}
+      </div>`;
+  } else if (p.art === "file") {
+    inner = `
+      <div class="pf-head"><span>出 品 档 案</span><span>NO.${no}</span></div>
+      <div class="pf-rule"></div>
+      <div class="pf-row"><span>片名</span><b>${p.title}</b></div>
+      <div class="pf-row"><span>类型</span><b>${p.genre}</b></div>
+      <div class="pf-row"><span>年份</span><b>${p.year}</b></div>
+      <div class="pf-glyph" aria-hidden="true">${p.glyph}</div>
+      <div class="pf-stamp">${st}${seal}</div>
+      <div class="pf-cn">${p.cn}</div>`;
+  } else {
+    /* strip 胶卷式 */
+    inner = `
+      <div class="pt-top">${seal}${st}</div>
+      <div class="pt-frames">
+        <div class="pt-frame"><span>${p.title}</span></div>
+        <div class="pt-frame pt-main"><span>${p.glyph}</span></div>
+        <div class="pt-frame"><span>${p.cn}</span></div>
+      </div>
+      <div class="pt-bottom">${credit}</div>`;
+  }
+
+  return `<div class="poster pa-${p.art} ${extraClass}" style="--pbg:${p.palette.bg};--pfg:${p.palette.fg};--pac:${p.palette.accent}">${inner}</div>`;
 }

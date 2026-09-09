@@ -6,6 +6,15 @@
   const ring = document.getElementById("ring");
   const scene = document.getElementById("scene");
   if (!ring || !scene) return;
+  const theater = document.getElementById("theater");
+  const marquee = document.getElementById("marquee");
+
+  /* 顶篷:黑场→纸面切换 */
+  function onScroll() {
+    if (!theater || !marquee) return;
+    marquee.classList.toggle("on-paper", window.scrollY > theater.offsetHeight - 90);
+  }
+  document.addEventListener("scroll", onScroll, { passive: true });
 
   const N = PROJECTS.length;
   const STEP = 360 / N;
@@ -127,6 +136,9 @@
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+  /* 开灯:光束→布景字→海报墙 的入场编排 */
+  requestAnimationFrame(() => theater && theater.classList.add("on"));
+  onScroll();
 
   /* ---------- 巡展到指定海报 ---------- */
   function goTo(i) {

@@ -1,33 +1,32 @@
 /* ============================================================
-   作品详情页渲染:读取 ?p=<id>,从 data.js 取数渲染
+   作品详情页:场刊内页(纸面),读取 ?p=<id> 渲染
    ============================================================ */
 (function () {
   const main = document.getElementById("main");
   const id = new URLSearchParams(location.search).get("p");
   const idx = PROJECTS.findIndex((p) => p.id === id);
 
-  /* 未知 id → 片目索引 */
+  /* 未知 id → 纸面片目索引 */
   if (idx < 0) {
     document.title = "全部片目 · 钟笑咪作品影院";
     main.innerHTML = `
-      <section class="proj-hero"><div class="proj-wrap" style="display:block">
-        <div class="proj-head">
-          <div class="kicker">FULL CATALOG</div>
+      <div class="detail-wrap">
+        <div class="detail-head">
           <h1>全部片目</h1>
-          <p class="tagline">选择一部作品进场观看。</p>
+          <p class="catalog-note">2025–2026 赛季 · 共十六部 · 选一部进场。</p>
         </div>
-      </div></section>
-      <div class="proj-body"><div class="films">
-        ${PROJECTS.map((p) => `
-          <a class="film-row" href="project.html?p=${p.id}" style="--pbg:${p.palette.bg};--pfg:${p.palette.fg}">
-            <span class="film-glyph">${p.glyph}</span>
-            <span class="film-info">
-              <div class="film-name">${p.title}</div>
-              <div class="film-note">${p.cn} · ${p.tagline}</div>
-            </span>
-            <span class="film-st ${p.status}">${STATUS_LABEL[p.status]}</span>
-          </a>`).join("")}
-      </div></div>`;
+        <div class="bill" style="margin-top:2rem">
+          ${PROJECTS.map((p) => `
+            <a class="bill-row" href="project.html?p=${p.id}">
+              <span class="bill-name">${p.title}<small>${p.cn}</small></span>
+              <span class="bill-tag">${p.tagline}</span>
+              <span class="bill-side">
+                ${p.status === "live" ? '<span class="seal">热映</span>' : `<span class="st-text">${STATUS_LABEL[p.status]}</span>`}
+                <span class="bill-go">查看详情</span>
+              </span>
+            </a>`).join("")}
+        </div>
+      </div>`;
     return;
   }
 
@@ -36,47 +35,57 @@
   const next = PROJECTS[(idx + 1) % PROJECTS.length];
 
   document.title = `${p.title} · ${p.cn} — 钟笑咪作品影院`;
-  document.documentElement.style.setProperty("--pfg", p.palette.fg);
 
   const linksHTML = p.links.length
-    ? p.links.map((l) => `<a class="btn ${l.primary ? "solid" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")
-    : `<span style="color:var(--muted);font-size:0.85rem">线下 / 未开源项目,欢迎邮件垂询</span>`;
+    ? p.links.map((l) => l.primary
+        ? `<a class="seal-btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`
+        : `<a class="ink-link" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")
+    : `<p style="font-size:0.88rem;color:var(--inktext-2)">线下或未开源项目,欢迎邮件垂询。</p>`;
 
-  const section = (title, inner) => inner ? `<section class="scene-block"><h2>${title}</h2>${inner}</section>` : "";
-  const paras = (arr, cls = "") => (arr || []).map((t) => `<p class="${cls}">${t}</p>`).join("");
+  const sec = (title, inner) => (inner ? `<section class="ds"><h2>${title}</h2>${inner}</section>` : "");
+  const paras = (arr, dropFirst = false) =>
+    (arr || []).map((t, i) => `<p class="${dropFirst && i === 0 ? "dropcap" : ""}">${t}</p>`).join("");
   const bullets = (arr) => (arr && arr.length ? `<ul>${arr.map((t) => `<li>${t}</li>`).join("")}</ul>` : "");
+  const quotes = (arr) => (arr || []).map((t) => `<blockquote>${t}</blockquote>`).join("");
 
   main.innerHTML = `
-    <section class="proj-hero">
-      <div class="proj-wrap">
+    <div class="detail-wrap">
+      <div class="detail-grid">
         <aside>
-          <div class="proj-poster">${posterHTML(p)}</div>
-          <div class="proj-facts">
-            <div><b>年份</b>${p.year}</div>
-            <div><b>角色</b>${p.role}</div>
-            <div><b>类型</b>${p.genre}</div>
-            <div><b>状态</b>${STATUS_LABEL[p.status]}</div>
-          </div>
-          <div class="proj-links">${linksHTML}</div>
+          <div class="detail-poster">${posterHTML(p)}</div>
+          <dl class="detail-meta">
+            <div><dt>年份</dt><dd>${p.year}</dd></div>
+            <div><dt>角色</dt><dd>${p.role}</dd></div>
+            <div><dt>类型</dt><dd>${p.genre}</dd></div>
+            <div><dt>状态</dt><dd>${STATUS_LABEL[p.status]}</dd></div>
+          </dl>
+          <div class="detail-links">${linksHTML}</div>
         </aside>
-        <div class="proj-head">
-          <div class="kicker">${ROLE_LABEL[p.roleType]} · ${STATUS_LABEL[p.status]}</div>
-          <h1>${p.title}</h1>
-          <div class="cn">${p.cn}</div>
-          <p class="tagline">${p.tagline}</p>
-          <div class="stack">${p.stack.map((s) => `<span>${s}</span>`).join("")}</div>
+
+        <div>
+          <header class="detail-head">
+            <div class="d-kicker">
+              ${p.roleType === "director" ? '<span class="seal">主导</span>' : `<span class="st-text">${ROLE_LABEL[p.roleType]}</span>`}
+              <span class="st-text">${STATUS_LABEL[p.status]}</span>
+            </div>
+            <h1>${p.title}</h1>
+            <div class="d-cn">${p.cn}</div>
+            <p class="d-tag">${p.tagline}</p>
+            <div class="d-stack">${p.stack.map((s) => `<span>${s}</span>`).join("")}</div>
+          </header>
+
+          <div class="detail-sections">
+            ${sec("剧情简介", paras(p.brief, true))}
+            ${sec("我的角色与职责", bullets(p.role_detail))}
+            ${sec("设计理念", quotes(p.philosophy))}
+            ${sec("幕后花絮", bullets(p.decisions))}
+          </div>
+
+          <nav class="detail-nav">
+            <a href="project.html?p=${prev.id}">上一部<b>${prev.title}</b></a>
+            <a class="next" href="project.html?p=${next.id}">下一部<b>${next.title}</b></a>
+          </nav>
         </div>
       </div>
-    </section>
-
-    <div class="proj-body">
-      ${section("剧情简介 / SYNOPSIS", paras(p.brief))}
-      ${section("我的角色与职责 / MY ROLE", bullets(p.role_detail))}
-      ${section("设计理念 / DESIGN PHILOSOPHY", paras(p.philosophy, "phil"))}
-      ${section("幕后花絮 / BEHIND THE SCENES", bullets(p.decisions))}
-      <nav class="proj-nav">
-        <a href="project.html?p=${prev.id}">← 上一部 · ${prev.title}</a>
-        <a href="project.html?p=${next.id}">下一部 · ${next.title} →</a>
-      </nav>
     </div>`;
 })();
