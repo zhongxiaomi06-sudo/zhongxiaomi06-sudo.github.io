@@ -3,202 +3,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>钟笑咪 · 作品影院</title>
-  <meta name="description" content="钟笑咪(Ashley)的个人主页:放映厅里的一堵 3D 海报墙,场刊里的十六部作品。AI 应用开发、互动叙事、决策系统、黑客松策展。">
-  <meta property="og:title" content="钟笑咪 · 作品影院">
-  <meta property="og:description" content="2025–2026 赛季 · 共十六部 · 拖动海报墙,翻开场刊。">
+  <title>钟笑咪 · 做点好玩的</title>
+  <meta name="description" content="钟笑咪的互动作品集：叙事游戏、浏览器足球、AI 吉他陪练、桌面宠物与 Agent 工程。点开就能体验。">
+  <meta property="og:title" content="钟笑咪 · 做点好玩的">
+  <meta property="og:description" content="游戏、音乐、桌宠和一些认真做的 AI 系统。先挑一个玩玩。">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23b3352a'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23fff8ec' font-family='serif' font-weight='900'%3E咪%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FFD75E'/%3E%3Cpath d='M19 39c4 7 20 7 26-2' fill='none' stroke='%2317213A' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='24' r='4' fill='%2317213A'/%3E%3Ccircle cx='43' cy='24' r='4' fill='%2317213A'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Oswald:wght@300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&family=Space+Mono:wght@400;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
-
-  <header class="marquee" id="marquee">
-    <a class="brand" href="#theater">
-      <span class="brand-seal">咪</span>
-      <span class="brand-name">钟笑咪<em>作品影院</em></span>
+  <a class="skip-link" href="#projects">跳到作品列表</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="返回首页">
+      <span class="brand-face" aria-hidden="true"><i></i><i></i></span>
+      <span>钟笑咪<small>ASHLEY ZHONG</small></span>
     </a>
-    <nav>
-      <a href="#theater">放映厅</a>
-      <a href="#bill">片目</a>
-      <a href="#credo">理念</a>
-      <a href="#contact">联系</a>
+    <nav aria-label="主导航">
+      <a href="#projects">作品架</a>
+      <a href="#about">关于我</a>
+      <a href="https://github.com/zhongxiaomi06-sudo" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </header>
 
-  <!-- 第一面:放映厅 -->
-  <section class="theater" id="theater">
-    <div class="backdrop-type" aria-hidden="true">作品影院</div>
-    <div class="beam" aria-hidden="true"></div>
-    <div class="perf l" aria-hidden="true"></div>
-    <div class="perf r" aria-hidden="true"></div>
-
-    <div class="scene" id="scene" aria-label="3D 项目海报墙,可拖拽旋转">
-      <div class="ring" id="ring"></div>
-    </div>
-
-    <div class="program-bar">
-      <div class="pb-cur">
-        <span class="pb-label">当前放映</span>
-        <h1 class="pb-title" id="nowTitle">作品影院</h1>
-        <p class="pb-meta" id="nowMeta">2025–2026 赛季 · 共十六部</p>
+  <main id="top">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> ASHLEY'S PLAYGROUND · 2026</p>
+        <h1 id="heroTitle">做点<br><em>好玩的。</em></h1>
+        <p class="hero-intro">我是钟笑咪，宁波大学大二学生。<br>喜欢把 AI 做成能玩、能用，<br>也愿意分享的小东西。</p>
+        <div class="hero-actions">
+          <button class="button button-primary" id="randomBtn" type="button">帮我抽一个 <span aria-hidden="true">↻</span></button>
+          <a class="button button-quiet" href="#projects">自己逛逛 <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="hero-note">不先看简历，先从作品开始。</p>
       </div>
-      <p class="pb-tag" id="nowTag">把每个项目,当成一部电影来拍。</p>
-      <div class="pb-side">
-        <a class="text-link" id="nowBtn" href="#bill">翻看场刊</a>
-        <span class="pb-hint">按住拖动 · 旋转海报墙</span>
-        <div class="dots" id="dots"></div>
+
+      <div class="pick-machine" aria-label="随机作品推荐">
+        <div class="machine-head">
+          <span>TODAY'S PICK</span>
+          <span class="machine-light">READY</span>
+        </div>
+        <div class="machine-screen" id="gachaCard" aria-live="polite">
+          <div id="gachaCover"></div>
+          <div class="pick-copy">
+            <p class="pick-label" id="gachaType">在线体验</p>
+            <h2 id="gachaTitle">献书</h2>
+            <p id="gachaSummary"></p>
+          </div>
+        </div>
+        <div class="machine-foot">
+          <a class="pick-link" id="gachaLink" href="https://zhongxiaomi06-sudo.github.io/xianshu-game-tts/" target="_blank" rel="noopener">打开这个作品 <span aria-hidden="true">↗</span></a>
+          <div class="machine-knob" aria-hidden="true"><span></span></div>
+        </div>
+        <span class="machine-caption" aria-hidden="true">TURN AN IDEA INTO SOMETHING FUN</span>
       </div>
-    </div>
-    <noscript><p style="position:absolute;bottom:1rem;width:100%;text-align:center">海报墙需要 JavaScript;可直接下滑查看场刊片目。</p></noscript>
-  </section>
+      <div class="hero-doodle doodle-one" aria-hidden="true"></div>
+      <div class="hero-doodle doodle-two" aria-hidden="true"></div>
+    </section>
 
-  <!-- 第二面:场刊 -->
-  <main class="program">
-    <div class="program-inner">
-
-      <header class="program-head">
-        <h2 class="ph-title">场 刊</h2>
-        <p class="ph-issue">2025–2026 赛季 · 共十六部</p>
-      </header>
-
-      <section class="pp" id="about">
-        <h3 class="pp-title">出品人</h3>
-        <div class="producer">
-          <p class="producer-name"><span class="vcol"><span class="vchar">钟</span><span class="vchar">笑</span><span class="vchar">咪</span></span><span class="ven">ASHLEY ZHONG</span></p>
-          <dl class="facts">
-            <div><dt>身份</dt><dd>AI 应用开发者 · 校园创业者 · 黑客松组织者</dd></div>
-            <div><dt>在读</dt><dd>宁波大学 · 阳明学院(2025–2029)</dd></div>
-            <div><dt>驻地</dt><dd>浙江 · 宁波</dd></div>
-            <div><dt>出品</dt><dd>十六部作品:AI Agent、互动叙事、决策系统、赛事策展;全部与 AI 协作完成,本页面也是。</dd></div>
-            <div><dt>联系</dt><dd class="seal-line">
-              <span class="about-seal">咪</span>
-              <span><a href="mailto:zhongxiaomi06@gmail.com">zhongxiaomi06@gmail.com</a> · <a href="https://github.com/zhongxiaomi06-sudo" target="_blank" rel="noopener">GitHub</a> · <a href="https://200141.xin" target="_blank" rel="noopener">博客</a></span>
-            </dd></div>
-          </dl>
+    <section class="projects-section" id="projects" aria-labelledby="projectsTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> THE PROJECT SHELF</p>
+          <h2 id="projectsTitle">挑一个，点开玩。</h2>
+          <p>游戏、音乐和互动实验放前面；认真一点的工程作品也在。</p>
         </div>
-      </section>
-
-      <section class="pp" id="credo">
-        <h3 class="pp-title">设计理念</h3>
-        <p class="credo-lead">
-          每个项目都始于一个真实的摩擦:看教程学不会、记忆锁死在工具里、职位在群里流走。我的工作,是把这些摩擦拍成电影——把「看视频学操作」拍成「这一步该点哪里」,把「AI 对话」拍成「可持久化的记忆」,把「找工作」拍成「可审计的决策」。
-        </p>
-        <div class="credo-grid">
-          <div>
-            <h4>从摩擦开始</h4>
-            <p>不从技术栈出发,从不满出发。先找到一个真实、具体、可描述的摩擦,再决定用什么镜头语言去消灭它。</p>
-          </div>
-          <div>
-            <h4>让静态可探索</h4>
-            <p>视频变成逐步引导,简历变成可回放的工作台,照片变成可点击的界面。这堵海报墙也一样:拖一拖,它就活过来。</p>
-          </div>
-          <div>
-            <h4>可审计的浪漫</h4>
-            <p>AI 可以生成、可以推荐,但确认权在人、过程可回放、密钥不落前端。浪漫是体验层的事,审计是架构层的底线。</p>
-          </div>
+        <div class="filters" role="group" aria-label="筛选作品类型">
+          <button type="button" data-filter="play" aria-pressed="true">好玩的</button>
+          <button type="button" data-filter="build" aria-pressed="false">做工程</button>
+          <button type="button" data-filter="all" aria-pressed="false">全部</button>
         </div>
-      </section>
+      </div>
+      <p class="results-count" id="resultsCount" aria-live="polite"></p>
+      <div class="project-grid" id="projectGrid"></div>
+      <noscript><p>请开启 JavaScript 浏览作品，或直接访问 <a href="https://github.com/zhongxiaomi06-sudo">我的 GitHub</a>。</p></noscript>
+    </section>
 
-      <section class="pp" id="bill">
-        <h3 class="pp-title">本季片目</h3>
-        <div class="bill" id="billList"></div>
-      </section>
-
-      <section class="pp" id="crew">
-        <h3 class="pp-title">技术演职员表</h3>
-        <div class="credits">
-          <dl class="credit-group">
-            <dt>AI / LLM</dt>
-            <dd>
-              <span>OpenAI / Claude / DeepSeek 应用开发</span>
-              <span>Prompt Engineering(系统化提示词链)</span>
-              <span>AI Video Generation(RunwayML / Pika)</span>
-              <span>EasyOCR / Vision API</span>
-              <span>Multi-Agent 编排 / MCP 工具层</span>
-            </dd>
-          </dl>
-          <dl class="credit-group">
-            <dt>全栈开发</dt>
-            <dd>
-              <span>TypeScript / JavaScript / Node.js</span>
-              <span>Python / FastAPI</span>
-              <span>Flutter / Dart(移动端跨平台)</span>
-              <span>Swift(macOS 桌面应用)</span>
-              <span>HTML5 / CSS3 / 前端工程</span>
-            </dd>
-          </dl>
-          <dl class="credit-group">
-            <dt>云 &amp; 运维</dt>
-            <dd>
-              <span>阿里云 ECS / Docker / systemd</span>
-              <span>Nginx / Shell / Git</span>
-              <span>SQLite / 数据管理</span>
-              <span>CI/CD 自动化部署</span>
-              <span>飞书开放平台 / OAuth</span>
-            </dd>
-          </dl>
-        </div>
-      </section>
-
-      <section class="pp" id="org">
-        <h3 class="pp-title">镜头之外</h3>
-        <div class="fieldnotes" id="orgList"></div>
-      </section>
-
-      <section class="pp" id="archive">
-        <h3 class="pp-title">档案片目</h3>
-        <ul class="ledger" id="ledgerList"></ul>
-      </section>
-
-      <footer class="endroll" id="contact">
-        <div class="fin">完</div>
-        <div class="fin-seal"><span class="about-seal">咪</span></div>
-        <p>钟笑咪 与 AI 联合摄制 · 2025–2026 · 浙江宁波</p>
-        <div class="links">
-          <a href="mailto:zhongxiaomi06@gmail.com">邮件</a>
-          <a href="https://github.com/zhongxiaomi06-sudo" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://200141.xin" target="_blank" rel="noopener">博客</a>
-        </div>
-      </footer>
-
-    </div>
+    <section class="about-strip" id="about" aria-labelledby="aboutTitle">
+      <div class="about-sticker" aria-hidden="true">AI +<br>PLAY</div>
+      <div class="about-copy">
+        <p class="eyebrow"><span></span> A LITTLE ABOUT ME</p>
+        <h2 id="aboutTitle">会写代码，<br>也想把代码做得有点意思。</h2>
+      </div>
+      <div class="about-facts">
+        <p>我关注互动体验，也关注 Agent 怎样在真实任务里可靠工作。这个网站里的作品，有些为了好玩，有些已经在真实业务里使用。</p>
+        <dl>
+          <div><dt>学校</dt><dd>宁波大学 · 阳明学院</dd></div>
+          <div><dt>年级</dt><dd>本科大二 · 预计 2028 年毕业</dd></div>
+          <div><dt>方向</dt><dd>AI 应用 · 互动体验 · Agent 工程</dd></div>
+        </dl>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer" id="contact">
+    <p class="eyebrow"><span></span> SAY HELLO</p>
+    <h2>有个奇怪但有趣的想法？<br>来找我一起做做看。</h2>
+    <div class="footer-actions">
+      <a class="button button-primary" href="mailto:zhongxiaomi06@gmail.com">给我发邮件 <span aria-hidden="true">↗</span></a>
+      <a class="button button-quiet" href="https://github.com/zhongxiaomi06-sudo" target="_blank" rel="noopener">去 GitHub 看看 <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="footer-note">钟笑咪 · 宁波 / 北京 · 2026</p>
+  </footer>
 
   <script src="assets/data.js"></script>
   <script src="assets/wall.js"></script>
-  <script>
-    /* 本季片目(节目单行) */
-    document.getElementById("billList").innerHTML = PROJECTS.map(p => `
-      <a class="bill-row" href="project.html?p=${p.id}">
-        <span class="bill-name">${p.title}<small>${p.cn}</small></span>
-        <span class="bill-tag">${p.tagline}</span>
-        <span class="bill-side">
-          ${p.status === "live" ? '<span class="seal">热映</span>' : `<span class="st-text">${STATUS_LABEL[p.status]}</span>`}
-          <span class="bill-go">查看详情</span>
-        </span>
-      </a>`).join("");
-
-    /* 镜头之外 */
-    document.getElementById("orgList").innerHTML = ORG.map(o => `
-      <div class="fn-row">
-        <span class="fn-year">${o.year}</span>
-        <div class="fn-body">
-          <b>${o.link ? `<a href="${o.link}">${o.name}</a>` : o.name}</b><span class="fn-role">${o.role}</span>
-          <p>${o.note}</p>
-        </div>
-      </div>`).join("");
-
-    /* 档案片目(点线目录) */
-    document.getElementById("ledgerList").innerHTML = ARCHIVE.map(a => `
-      <li>
-        <a href="${a.url}" target="_blank" rel="noopener">${a.title}</a>
-        <span class="lg-status ${a.status === "live" ? "hot" : ""}">${STATUS_LABEL[a.status]}</span>
-      </li>`).join("");
-  </script>
 </body>
 </html>

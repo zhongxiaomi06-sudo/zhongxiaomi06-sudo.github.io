@@ -1,203 +1,80 @@
-/* ============================================================
-   作品影院 · 3D 环形海报墙
-   拖拽 / 惯性 / 自动巡展 / 灯光衰减 / 字幕条联动
-   ============================================================ */
 (function () {
-  const ring = document.getElementById("ring");
-  const scene = document.getElementById("scene");
-  if (!ring || !scene) return;
-  const theater = document.getElementById("theater");
-  const marquee = document.getElementById("marquee");
+  const grid = document.getElementById("projectGrid");
+  const count = document.getElementById("resultsCount");
+  const filterButtons = [...document.querySelectorAll("[data-filter]")];
+  const randomButton = document.getElementById("randomBtn");
+  const gachaCard = document.getElementById("gachaCard");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let currentPick = "xianshu";
+  let swapTimer;
 
-  /* 顶篷:黑场→纸面切换 */
-  function onScroll() {
-    if (!theater || !marquee) return;
-    marquee.classList.toggle("on-paper", window.scrollY > theater.offsetHeight - 90);
+  function cardHTML(project, index) {
+    const link = primaryLink(project);
+    const action = link
+      ? `<a class="card-action" href="${link.url}" target="_blank" rel="noopener">${link.label} ↗</a><a class="card-detail" href="project.html?p=${project.id}">作品详情</a>`
+      : `<a class="card-action" href="project.html?p=${project.id}">了解这个项目 →</a>`;
+    return `
+      <article class="project-card${index === 0 ? " is-wide" : ""}" data-id="${project.id}">
+        <a class="card-cover" href="project.html?p=${project.id}" aria-label="查看${project.title}作品详情">${coverHTML(project)}</a>
+        <div class="card-body">
+          <div class="card-meta"><span>${CATEGORY_LABEL[project.category]} / ${project.year}</span><span class="card-status">${STATUS_LABEL[project.status]}</span></div>
+          <h3>${project.title}</h3>
+          <p class="card-cn">${project.cn}</p>
+          <p class="card-summary">${project.summary}</p>
+          <div class="card-tags">${project.stack.slice(0, 3).map((item) => `<span>${item}</span>`).join("")}</div>
+          <div class="card-footer">${action}</div>
+        </div>
+      </article>`;
   }
-  document.addEventListener("scroll", onScroll, { passive: true });
 
-  const N = PROJECTS.length;
-  const STEP = 360 / N;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function renderProjects(filter) {
+    const projects = filter === "all" ? PROJECTS : PROJECTS.filter((project) => project.category === filter);
+    grid.innerHTML = projects.map(cardHTML).join("");
+    const label = filter === "all" ? "全部" : filter === "play" ? "好玩" : "工程";
+    count.textContent = `${label}分类 · ${projects.length} 件作品`;
+  }
 
-  let posterW = 212;
-  let R = 700;
-  let angle = 0;
-  let vel = 0;
-  let dragging = false;
-  let lastX = 0;
-  let idle = true;
-  let idleTimer = null;
-  let frontIdx = -1;
-  let tween = null;
-
-  const AUTO_SPEED = -0.045; // 度/帧,约 2 分钟巡展一圈
-  const slots = [];
-
-  /* ---------- 建墙 ---------- */
-  PROJECTS.forEach((p, i) => {
-    const slot = document.createElement("div");
-    slot.className = "slot";
-    const a = document.createElement("a");
-    a.href = `project.html?p=${p.id}`;
-    a.setAttribute("aria-label", `${p.title} ${p.cn} — 查看详情`);
-    /* 正面海报 + 背板(旋转海报架从背后看的样子) */
-    a.innerHTML = posterHTML(p) + `
-      <div class="poster-back" style="--pbg:${p.palette.bg};--pfg:${p.palette.fg};--pac:${p.palette.accent}">
-        <span class="pb-glyph" aria-hidden="true">${p.glyph}</span>
-        <span class="pb-name">${p.title}</span>
-      </div>`;
-    a.addEventListener("click", (e) => {
-      if (i !== frontIdx) {
-        e.preventDefault();
-        goTo(i);
-      }
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      renderProjects(button.dataset.filter);
     });
-    slot.appendChild(a);
-    ring.appendChild(slot);
-    slots.push(slot);
   });
 
-  /* ---------- 字幕条 & 圆点 ---------- */
-  const nowTitle = document.getElementById("nowTitle");
-  const nowMeta = document.getElementById("nowMeta");
-  const nowTag = document.getElementById("nowTag");
-  const nowBtn = document.getElementById("nowBtn");
-  const dotsBox = document.getElementById("dots");
-  const dots = PROJECTS.map((p, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.setAttribute("aria-label", `转到 ${p.title}`);
-    b.addEventListener("click", () => goTo(i));
-    dotsBox.appendChild(b);
-    return b;
-  });
-
-  function setFront(i) {
-    if (i === frontIdx) return;
-    if (frontIdx >= 0) slots[frontIdx].classList.remove("is-front");
-    frontIdx = i;
-    const p = PROJECTS[i];
-    slots[i].classList.add("is-front");
-    nowTitle.innerHTML = `${p.title}<span class="now-cn">${p.cn}</span>`;
-    nowMeta.textContent = `${p.role} · ${p.genre} · ${p.year} · ${STATUS_LABEL[p.status]}`;
-    nowTag.textContent = p.tagline;
-    nowBtn.href = `project.html?p=${p.id}`;
-    dots.forEach((d, k) => d.classList.toggle("on", k === i));
+  function paintPick(project) {
+    const link = primaryLink(project);
+    document.getElementById("gachaCover").innerHTML = coverHTML(project, { eager: true });
+    document.getElementById("gachaType").textContent = `${project.cn} · ${STATUS_LABEL[project.status]}`;
+    document.getElementById("gachaTitle").textContent = project.title;
+    document.getElementById("gachaSummary").textContent = project.summary;
+    const gachaLink = document.getElementById("gachaLink");
+    gachaLink.href = link.url;
+    gachaLink.innerHTML = `${link.label} <span aria-hidden="true">↗</span>`;
+    gachaLink.setAttribute("aria-label", `${link.label}：${project.title}（新窗口打开）`);
+    currentPick = project.id;
   }
 
-  /* ---------- 布局 ---------- */
-  function layout() {
-    const vw = window.innerWidth;
-    posterW = Math.max(150, Math.min(260, vw * 0.185));
-    document.documentElement.style.setProperty("--pw", posterW + "px");
-    R = (posterW / 2 + 18) / Math.tan(Math.PI / N);
-    slots.forEach((s, i) => {
-      s.style.transform = `rotateY(${i * STEP}deg) translateZ(${R}px)`;
-    });
-  }
-  layout();
-  window.addEventListener("resize", layout);
-
-  /* ---------- 主循环 ---------- */
-  function norm(a) {
-    a = a % 360;
-    if (a > 180) a -= 360;
-    if (a < -180) a += 360;
-    return a;
-  }
-
-  function frame() {
-    if (tween) {
-      const t = Math.min(1, (performance.now() - tween.t0) / tween.dur);
-      const e = 1 - Math.pow(1 - t, 3);
-      angle = tween.from + tween.delta * e;
-      if (t >= 1) tween = null;
-    } else {
-      if (!dragging) {
-        angle += vel;
-        vel *= 0.94;
-        if (Math.abs(vel) < 0.002) vel = 0;
-        if (idle && !reduced && Math.abs(vel) < 0.01) angle += AUTO_SPEED;
-      }
+  function updatePick(project, animate = true) {
+    clearTimeout(swapTimer);
+    if (!animate || reducedMotion) {
+      paintPick(project);
+      return;
     }
-
-    ring.style.transform = `translateZ(${-R}px) rotateY(${angle}deg)`;
-
-    let best = 0;
-    let bestAbs = 999;
-    for (let i = 0; i < N; i++) {
-      const rel = norm(angle + i * STEP);
-      const c = Math.cos((rel * Math.PI) / 180);
-      /* 正面:侧面不衰到底,让墙的两翼始终可读 */
-      const dim = 0.38 + 0.62 * Math.pow(Math.max(0, c), 1.15);
-      /* 背板:转到背面时亮起,补住环形墙的后半圈 */
-      const dimBack = 0.3 + 0.55 * Math.pow(Math.max(0, -c), 1.3);
-      const anchor = slots[i].firstChild;
-      anchor.style.setProperty("--dim", dim.toFixed(3));
-      anchor.style.setProperty("--dim-b", dimBack.toFixed(3));
-      const a = Math.abs(rel);
-      if (a < bestAbs) {
-        bestAbs = a;
-        best = i;
-      }
-    }
-    setFront(best);
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-  /* 开灯:光束→布景字→海报墙 的入场编排 */
-  requestAnimationFrame(() => theater && theater.classList.add("on"));
-  onScroll();
-
-  /* ---------- 巡展到指定海报 ---------- */
-  function goTo(i) {
-    const target = -i * STEP;
-    let delta = norm(target - angle);
-    tween = { from: angle, delta, t0: performance.now(), dur: 650 };
-    vel = 0;
-    wake();
+    gachaCard.classList.remove("is-swapping");
+    void gachaCard.offsetWidth;
+    gachaCard.classList.add("is-swapping");
+    swapTimer = setTimeout(() => paintPick(project), 140);
   }
 
-  /* ---------- 拖拽 ---------- */
-  function wake() {
-    idle = false;
-    clearTimeout(idleTimer);
-    idleTimer = setTimeout(() => (idle = true), 2800);
-  }
-  scene.addEventListener("pointerdown", (e) => {
-    dragging = true;
-    tween = null;
-    vel = 0;
-    lastX = e.clientX;
-    scene.classList.add("dragging");
-    scene.setPointerCapture(e.pointerId);
-    wake();
+  randomButton.addEventListener("click", () => {
+    const playable = PROJECTS.filter((project) => project.category === "play" && project.status === "live");
+    const choices = playable.filter((project) => project.id !== currentPick);
+    const pool = choices.length ? choices : playable;
+    const project = pool[Math.floor(Math.random() * pool.length)];
+    updatePick(project);
   });
-  scene.addEventListener("pointermove", (e) => {
-    if (!dragging) return;
-    const dx = e.clientX - lastX;
-    lastX = e.clientX;
-    angle += dx * 0.22;
-    vel = dx * 0.22;
-    wake();
-  });
-  const drop = () => {
-    dragging = false;
-    scene.classList.remove("dragging");
-  };
-  scene.addEventListener("pointerup", drop);
-  scene.addEventListener("pointercancel", drop);
 
-  /* ---------- 键盘 ---------- */
-  document.addEventListener("keydown", (e) => {
-    if (window.scrollY > window.innerHeight * 0.7) return;
-    if (e.key === "ArrowRight") {
-      goTo((frontIdx + 1) % N);
-      e.preventDefault();
-    } else if (e.key === "ArrowLeft") {
-      goTo((frontIdx - 1 + N) % N);
-      e.preventDefault();
-    }
-  });
+  gachaCard.addEventListener("animationend", () => gachaCard.classList.remove("is-swapping"));
+  updatePick(PROJECTS.find((project) => project.id === currentPick), false);
+  renderProjects("play");
 })();
