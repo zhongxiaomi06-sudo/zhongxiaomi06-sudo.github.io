@@ -9,374 +9,969 @@ const SITE = {
 
 const PROJECTS = [
   {
-    id: "xianshu",
-    title: "献书",
-    cn: "AI 互动叙事游戏",
-    year: "2025",
-    category: "play",
-    role: "项目负责人 · 全栈开发",
-    status: "live",
-    tone: "yellow",
-    mark: "献",
-    summary: "走进东晋的护书故事，你的每次选择都会改变人物数值与故事走向。",
-    stack: ["互动叙事", "HTML5 Video", "AI 视频", "TTS"],
-    links: [
-      { label: "开始故事", url: "https://zhongxiaomi06-sudo.github.io/xianshu-game-tts/", primary: true },
-      { label: "源码 · TTS", url: "https://github.com/zhongxiaomi06-sudo/xianshu-game-tts" },
-      { label: "源码 · 原版", url: "https://github.com/zhongxiaomi06-sudo/xianshu-game" },
+    "id": "brainx",
+    "title": "BrainX",
+    "cn": "TTC · 招聘决策工作台",
+    "year": "2026.08 起",
+    "category": "build",
+    "role": "Agent 工程实习生 · 产品设计与核心开发",
+    "status": "case",
+    "tone": "blue",
+    "mark": "B",
+    "summary": "顾问修改了候选人资料，怎么知道上一次推荐时看到了什么？",
+    "stack": [
+      "Node.js",
+      "SQLite",
+      "飞书",
+      "OpenClaw"
     ],
-    brief: ["一款东晋历史题材的互动短视频叙事游戏。玩家的选择会写入 6 维数值系统，并影响后续分支与结局。TTS 版本为角色加入了语音配音。"],
-    role_detail: ["设计数值追踪、结局分支与收束规则", "搭建 AI 视频生成与角色一致性工作流", "完成视频播放、游戏逻辑与界面开发，并适配桌面和移动端"],
-  },
-  {
-    id: "worldcup",
-    title: "环球足球赛 2026",
-    cn: "60 秒浏览器足球小游戏",
-    year: "2026",
-    category: "play",
-    role: "互动原型开发",
-    status: "live",
-    tone: "mint",
-    mark: "球",
-    image: "assets/images/worldcup.webp",
-    summary: "60 秒踢一场。方向键或 WASD 移动，K / Z 传球，L / X 射门。",
-    stack: ["HTML5", "Canvas", "键盘交互", "小游戏"],
-    links: [
-      { label: "马上开球", url: "https://zhongxiaomi06-sudo.github.io/usmexcan-worldcup-2026/", primary: true },
+    "links": [],
+    "brief": [
+      "接单、寻访和推荐会跨越多轮聊天。BrainX 用岗位、候选人和群聊标识关联上下文，推荐时保留当时的资料快照。"
     ],
-    brief: ["一款打开浏览器就能玩的 60 秒足球原型。不需要注册或下载，用键盘完成移动、传球与射门。"],
-    role_detail: ["完成球场、球员与比分的实时画面", "实现键盘操作、比赛计时与进球反馈"],
-  },
-  {
-    id: "xianjian",
-    title: "弦间",
-    cn: "AI 吉他陪练",
-    year: "2026",
-    category: "play",
-    role: "产品、算法调优与前端",
-    status: "live",
-    tone: "coral",
-    mark: "弦",
-    image: "assets/images/xianjian.webp",
-    summary: "上传一段吉他视频，把谱面、声音和手部动作放进同一个练习页面。",
-    stack: ["音频分析", "扒谱算法", "前端交互", "AI 反馈"],
-    links: [
-      { label: "体验弦间", url: "https://zhongxiaomi06-sudo.github.io/xianjian-demo/", primary: true },
-      { label: "查看源码", url: "https://github.com/zhongxiaomi06-sudo/xianjian-demo" },
+    "role_detail": [
+      "我跟着顾问走了一遍业务流程，把消息里的固定字段和需要模型判断的部分拆开。",
+      "置信度低时交还顾问复核。释放岗位等关键动作需要在界面确认。",
+      "我参与联调和异常回滚，把接口影响和测试数据检查放进合并前的复核流程。"
     ],
-    brief: ["面向吉他学习者的 AI 陪练，将教学视频转成同步的视频、谱面与双手动作。判定链路采用“算法快速初判 + AI 模型复核”，缩短练习反馈等待。"],
-    role_detail: ["负责产品定义、扒谱算法调优与评测、前端交互和部署", "在同批 GuitarSet 100+ 段音频上逐事件验证识别效果", "参与双手 3D 动作的抽帧评测；3D 模型由专业成员实现"],
+    "featured": true
   },
   {
-    id: "wind-room",
-    title: "Wind Room",
-    cn: "可以拖动的风铃房间",
-    year: "2026",
-    category: "play",
-    role: "交互设计 & 前端",
-    status: "repo",
-    tone: "yellow",
-    mark: "风",
-    image: "assets/images/wind-room.webp",
-    imagePosition: "center 38%",
-    summary: "转动一间漫画小屋，拖一拖风铃，看惯性、光影和风一起工作。",
-    stack: ["Three.js", "WebGL", "3D 交互", "PBR 材质"],
-    links: [
-      { label: "查看源码", url: "https://github.com/zhongxiaomi06-sudo/wind-room", primary: true },
+    "id": "ai-workflow",
+    "title": "ai-workflow",
+    "cn": "编程任务调度与复核",
+    "year": "2026.06 起",
+    "category": "build",
+    "role": "独立开发 · 个人工具",
+    "status": "tool",
+    "tone": "yellow",
+    "mark": "flow",
+    "summary": "编程任务跑了几个小时，如何判断它卡在哪一步？我把执行现场和验收证据分开保存。",
+    "stack": [
+      "tmux",
+      "模型路由",
+      "任务日志"
     ],
-    brief: ["一间复古漫画风的 Three.js 小屋。风铃分布在不同深度，可以分别拖动，也可以转动整个房间观察材质和光影。"],
-    role_detail: ["完成移动端优先的单场景交互设计", "实现三轴拖拽、惯性释放与房间环绕查看", "制作程序化黄铜材质与动态高光"],
-  },
-  {
-    id: "weird-matter",
-    title: "Weird Matter Lab",
-    cn: "奇奇怪怪的物质沙盒",
-    year: "2026",
-    category: "play",
-    role: "交互设计 & 前端",
-    status: "repo",
-    tone: "mint",
-    mark: "物质",
-    image: "assets/images/weird-matter.webp",
-    summary: "把奇怪材料放一起做实验，用一套确定性的规则观察它们怎样变化。",
-    stack: ["TypeScript", "互动沙盒", "移动端", "可视化"],
-    links: [
-      { label: "查看源码", url: "https://github.com/zhongxiaomi06-sudo/weird-matter-lab", primary: true },
+    "links": [],
+    "brief": [
+      "长任务中断后，单看最后一句回复很难判断结果。我用独立的 tmux 会话保留执行、监控和计时进程，按任务选择模型。"
     ],
-    brief: ["一个以安全规则为边界的物质实验沙盒，包含 72 种材料与 30 个挑战。相同操作会得到可复现的结果，方便玩家反复试验。"],
-    role_detail: ["设计材料、挑战与实验反馈的交互方式", "完成 TypeScript 前端与移动端适配", "配套响应式检查与端到端验证"],
-  },
-  {
-    id: "xiaoya",
-    title: "小雅",
-    cn: "macOS 桌面宠物",
-    year: "2026",
-    category: "play",
-    role: "独立开发",
-    status: "repo",
-    tone: "coral",
-    mark: "小雅",
-    summary: "一只会在桌面散步、打盹、追鼠标，也能喂食、聊天和玩逗猫棒的小鸡。",
-    stack: ["Swift", "macOS", "动画状态机", "AI 对话"],
-    links: [
-      { label: "查看源码", url: "https://github.com/zhongxiaomi06-sudo/xiaoya-desktop-pet", primary: true },
+    "role_detail": [
+      "通过启动、状态查询和日志脚本找回现场，必要时手动接管。",
+      "我要求执行端交出测试日志或接口响应，再让另一个模型对照需求和改动复核。",
+      "我的复核约定是最多退回三轮，升级推理档位仍失败时转人工判断。"
     ],
-    brief: ["一只原生 macOS 桌宠。她会自由散步、按时回窝睡觉，也会对点击、长按、拖拽和轻抚做出不同反应。"],
-    role_detail: ["完成无边框悬浮窗、动画状态机与屏幕边缘交互", "加入好感度、等级、喂食、喝水和逗猫棒小游戏", "接入模型对话，API Key 仅保存在 macOS 钥匙串"],
+    "featured": true
   },
   {
-    id: "miaomiao",
-    title: "妙喵",
-    cn: "视频博主的宠物 Agent",
-    year: "2026",
-    category: "play",
-    role: "产品与全栈开发",
-    status: "repo",
-    tone: "blue",
-    mark: "喵",
-    summary: "把博主的视频变成能问答、能跳转片段、还能记住学习进度的小猫。",
-    stack: ["FastAPI", "视频问答", "Agent", "SQLite"],
-    links: [
-      { label: "查看源码", url: "https://github.com/zhongxiaomi06-sudo/miaomiao-tutor", primary: true },
+    "id": "maoe",
+    "title": "MAOE",
+    "cn": "多智能体工作流编排",
+    "year": "2026.06",
+    "category": "build",
+    "role": "工作流设计与原型开发",
+    "status": "proto",
+    "tone": "yellow",
+    "mark": "M",
+    "summary": "把目标拆成有依赖的步骤。开始前检查输入和预算，运行时留下每一步的记录。",
+    "stack": [
+      "Python",
+      "Pydantic",
+      "DAG",
+      "asyncio"
     ],
-    brief: ["面向视频博主的宠物 Agent。粉丝可以围绕视频提问、跳转到对应片段、发现相关内容，并保留经授权的学习进度。"],
-    role_detail: ["完成视频、章节、问答、会话和播放进度 API", "实现宠物问答前端与后端不可用时的离线 FAQ 降级", "设计数据来源状态与公开范围展示"],
-  },
-  {
-    id: "submet",
-    title: "Subnet：暗流",
-    cn: "非完全信息策略博弈",
-    year: "2025",
-    category: "play",
-    role: "游戏设计 & 规则架构",
-    status: "repo",
-    tone: "mint",
-    mark: "流",
-    summary: "把矿工、验证者和质押写成一场六人博弈，让合谋与猜疑自然发生。",
-    stack: ["博弈设计", "Socket.IO", "Express", "TypeScript"],
-    links: [
-      { label: "查看源码", url: "https://github.com/zhongxiaomi06-sudo/submet", primary: true },
+    "links": [
+      {
+        "label": "GitHub 源码",
+        "url": "https://github.com/zhongxiaomi06-sudo/maoe",
+        "primary": true
+      }
     ],
-    brief: ["将 Bittensor 的矿工、验证者与质押机制转译为六人非完全信息博弈，包含 AI 智囊团、随机事件与公共质押池。"],
-    role_detail: ["设计角色能力、信息分配与胜负条件", "调整质押池收益曲线与背叛成本", "实现 Express + Socket.IO 多人实时房间原型"],
-  },
-  {
-    id: "nietzsche",
-    title: "尼采数字分身",
-    cn: "命运推演交互实验",
-    year: "2026",
-    category: "play",
-    role: "设计 & 开发",
-    status: "repo",
-    tone: "coral",
-    mark: "哲",
-    summary: "用强人格和电影卡片流做一次命运推演，让 AI 不再像标准客服。",
-    stack: ["TypeScript", "DeepSeek", "叙事交互", "代理架构"],
-    links: [
-      { label: "查看源码", url: "https://github.com/zhongxiaomi06-sudo/nietzsche-ai-cinema", primary: true },
+    "brief": [
+      "如果一个技能需要上游的输出，调度器应该先知道它依赖谁。MAOE 用结构化描述记录技能需要的输入、产生的输出以及预算。"
     ],
-    brief: ["以尼采视角进行命运推演的交互实验，用电影卡片式叙事组织生成内容，通过服务端代理调用模型，避免密钥进入前端。"],
-    role_detail: ["设计人格约束与命运推演的叙事框架", "完成电影卡片流界面", "实现前端零密钥的模型代理"],
-  },
-  {
-    id: "eazo",
-    title: "Eazo 互动实验",
-    cn: "一组移动优先的小体验",
-    year: "2026",
-    category: "play",
-    role: "交互设计 & 前端",
-    status: "repo",
-    tone: "blue",
-    mark: "玩",
-    summary: "从滚动到太空、照片复活到历史图谱，把一个个小念头做成可探索的场景。",
-    stack: ["TypeScript", "Mobile-first", "互动体验", "响应式"],
-    links: [
-      { label: "滚动到太空", url: "https://github.com/zhongxiaomi06-sudo/eazo-scroll-to-space-v2", primary: true },
-      { label: "照片复活", url: "https://github.com/zhongxiaomi06-sudo/photo-alive-studio" },
-      { label: "历史图谱", url: "https://github.com/zhongxiaomi06-sudo/who-shared-the-year" },
-      { label: "纪念票根", url: "https://github.com/zhongxiaomi06-sudo/keepsake-ticket" },
+    "role_detail": [
+      "探索把技能依赖编译成有向无环图，提前检查缺参和依赖问题。",
+      "将模型路由、重试和执行记录分开。JSON 保存状态，JSONL 记录事件。",
+      "目前规划和执行可以分别观察，完整自主执行与故障恢复仍在验证。",
+      "一次斐波那契函数测试原计划拆成 2–5 步，实际拆出 8 步，其中 2 步重试后仍失败。这个例子让我把注意力放到规划阶段，先检查任务是否拆得过细。"
     ],
-    brief: ["一组移动优先的互动体验：从城市地面滚动到近地轨道、让单张照片产生动作、把历史人物的重叠年份变成可探索图谱。"],
-    role_detail: ["负责单场景、单交互的体验设计", "完成 TypeScript 前端与移动端适配", "进行响应式、自动化测试与素材授权检查"],
+    "featured": true
   },
   {
-    id: "brainx",
-    title: "BrainX",
-    cn: "猎头职位决策工作台",
-    year: "2026",
-    category: "build",
-    role: "产品、架构与核心开发",
-    status: "repo",
-    tone: "blue",
-    mark: "B",
-    summary: "把接单、寻访、推客和面试推进串进飞书，已进入猎头团队日常工作。",
-    stack: ["Node.js", "飞书 OAuth", "MCP", "SQLite"],
-    links: [
-      { label: "查看源码", url: "https://github.com/zhongxiaomi06-sudo/brainx", primary: true },
+    "id": "lingxi",
+    "title": "灵犀",
+    "cn": "三城联动黑客松 · 宁波场三等奖",
+    "year": "2026.10–12",
+    "category": "play",
+    "role": "团队成员 · 动作预演与产品展示",
+    "status": "award",
+    "tone": "coral",
+    "mark": "犀",
+    "summary": "一个会回应夸奖的桌面伙伴。获杭甬温三城联动黑客松宁波场 AI＋硬件赛道三等奖。",
+    "stack": [
+      "Blender",
+      "动作编排",
+      "AI 硬件"
     ],
-    brief: ["嵌入飞书的猎头工作台，接入约 22 个业务工具，用结构化 ID 延续岗位、候选人与群聊上下文，减少顾问在不同阶段重复解释信息。"],
-    role_detail: ["负责产品定义、总体架构、核心代码与持续运维", "带领 4 名实习生完成数据库、算法、前端与运维协作", "按顾问 OAuth 与身份映射隔离私有数据；高风险操作保留人工确认"],
-  },
-  {
-    id: "ai-workflow",
-    title: "ai-workflow",
-    cn: "通用 AI 工作流调度系统",
-    year: "2026",
-    category: "build",
-    role: "独立设计与开发",
-    status: "doc",
-    tone: "yellow",
-    mark: "flow",
-    summary: "让编程 Agent 先调研、再执行、交证据，由第二个模型独立复核结果。",
-    stack: ["多模型路由", "tmux", "Agent Harness", "独立复核"],
-    links: [],
-    brief: ["一套从任务拆分到结果复核的开发工作流。每个 Agent 在独立 tmux 会话运行，必须提交测试日志和接口响应；复核失败则退回修复，连续失败后停止并转人工。"],
-    role_detail: ["两天完成首个可用版本，并持续用于真实开发", "按任务难度路由模型，保留长任务终端现场", "在已记录的特定重点任务中，Token 消耗约减少 30%，对话轮次约减少三分之一"],
-  },
-  {
-    id: "my-memory",
-    title: "跨平台 Agent 记忆",
-    cn: "Git 版本化记忆系统",
-    year: "2025–26",
-    category: "build",
-    role: "架构设计 & 云端部署",
-    status: "repo",
-    tone: "blue",
-    mark: "M",
-    summary: "用 Git 和 SKILL.md 管理多个 Agent 的读取、写回与版本同步。",
-    stack: ["Git", "git-crypt", "SKILL.md", "Node.js"],
-    links: [
-      { label: "查看源码", url: "https://github.com/zhongxiaomi06-sudo/my-memory", primary: true },
+    "links": [
+      {
+        "label": "参展采访",
+        "url": "https://www.cnnb.com.cn/yongpai/static_pages/news/2026/12/16/6b2271cde4b0cf2f3eee97d7.html",
+        "primary": true
+      },
+      {
+        "label": "赛后报道",
+        "url": "https://t.cj.sina.com.cn/articles/view/6161265374/16f3d72de001024qh0?finpagefr=p_103"
+      }
     ],
-    brief: ["从中心化 Memory API 演进为 Git + git-crypt 文件系统记忆，让不同平台的 Agent 通过 SKILL.md 协议读取、写回并同步版本。"],
-    role_detail: ["设计 Memory API 与后续 Git 文件记忆架构", "完成云端部署与多终端同步流程", "用版本历史支持差异查看与回滚"],
-  },
-  {
-    id: "talentmatch",
-    title: "TalentMatch",
-    cn: "AI 简历匹配生产系统",
-    year: "2026",
-    category: "build",
-    role: "AI 侧设计与工程交付",
-    status: "repo",
-    tone: "mint",
-    mark: "T",
-    summary: "串联简历解析、XGBoost 匹配和人岗路由，用自动化测试检查关键输出。",
-    stack: ["FastAPI", "React", "XGBoost", "自动化测试"],
-    links: [
-      { label: "查看源码", url: "https://github.com/zhongxiaomi06-sudo/talentmatch", primary: true },
+    "brief": [
+      "我们把坐姿判断与底盘动作分开处理。识别结果不确定时，桌宠先保持静止。收到指令回执之后，动作是否完成还需要进一步判断。"
     ],
-    brief: ["将简历解析、XGBoost 匹配与人岗路由串成生产流程，通过 271 项自动化测试和独立 verify 脚本检查关键输出。"],
-    role_detail: ["负责 AI 侧设计与工程交付", "完成简历解析、特征抽取与人岗路由", "建立自动化测试和独立验证脚本"],
-  },
-  {
-    id: "a-igent",
-    title: "a-igent",
-    cn: "AI 交互式教程系统",
-    year: "2025",
-    category: "build",
-    role: "独立全栈开发",
-    status: "doc",
-    tone: "coral",
-    mark: "点",
-    summary: "把教学视频变成真实 App 里的分步高亮引导，不再反复暂停对照。",
-    stack: ["Flutter", "FastAPI", "YOLO", "Android 无障碍"],
-    links: [],
-    brief: ["用户粘贴教学视频后，系统抽取关键帧并解析操作步骤，再通过 Android 悬浮层与无障碍能力，在真实 App 内逐步引导。"],
-    role_detail: ["独立完成视频解析、步骤生成和移动端执行链路", "实现 Flutter 客户端与 FastAPI 后端", "使用悬浮层和 AccessibilityService 跨 App 引导"],
-  },
-  {
-    id: "smart-clone-0g",
-    title: "智慧分身",
-    cn: "Memory OS × 0G",
-    year: "2026",
-    category: "build",
-    role: "架构 & 开发",
-    status: "live",
-    tone: "blue",
-    mark: "0G",
-    summary: "隐私优先的个人记忆与对话系统，云端推理附带可验证证明。",
-    stack: ["Python", "0G", "Memory OS", "可验证推理"],
-    links: [
-      { label: "在线体验", url: "https://zhongxiaomi06-sudo.github.io/smart-clone-0g/", primary: true },
-      { label: "查看源码", url: "https://github.com/zhongxiaomi06-sudo/smart-clone-0g" },
+    "role_detail": [
+      "我参与制作了约 25 秒的三组配音预演，从「被夸后努力绷住」到「夸奖签收」，用表情和动作表现性格。",
+      "我还参与制作产品展示页，12 月在宁波 AI＋跨境电商生态市集介绍团队作品。",
+      "动作片段是软件预演，实体装配、碰撞和载荷需要另行验证。"
     ],
-    brief: ["隐私优先的个人记忆与对话系统，集成 0G Compute Network 可验证推理，为 0G Hackathon 赛道 2 参赛作品。"],
-    role_detail: ["设计本地优先的 Memory OS 架构", "完成 0G Compute Network 集成"],
+    "featured": true
   },
   {
-    id: "maoe",
-    title: "MAOE",
-    cn: "Skill 工作流编译与调度引擎",
-    year: "2026",
-    category: "build",
-    role: "引擎设计 & 实现",
-    status: "repo",
-    tone: "yellow",
-    mark: "M",
-    summary: "把目标编译为技能编排图，在成本、质量和时延之间调度执行。",
-    stack: ["Python", "工作流编译", "Pareto", "Multi-Agent"],
-    links: [
-      { label: "查看源码", url: "https://github.com/zhongxiaomi06-sudo/maoe", primary: true },
+    "id": "wind-room",
+    "title": "Wind Room",
+    "cn": "可以拨动的 3D 风铃",
+    "year": "2026",
+    "category": "play",
+    "role": "eazo 互动应用开发",
+    "status": "proto",
+    "tone": "yellow",
+    "mark": "风",
+    "summary": "把风铃拉到一边，再松手。看它怎样摆动、慢慢停下，听这一串动作留下的声音。",
+    "stack": [
+      "Three.js",
+      "Web Audio",
+      "TypeScript",
+      "WebGL"
     ],
-    brief: ["Skill 原生的工作流编译与 Pareto 调度引擎，输入目标后生成技能编排图，在成本、质量与时延之间选择执行路径。"],
-    role_detail: ["定义带代价与质量模型的 Skill 抽象", "实现目标到技能编排图的编译器", "实现多目标 Pareto 调度"],
-  },
-  {
-    id: "vibe-ppt",
-    title: "VibePPT",
-    cn: "AI PPT 生成工具",
-    year: "2025",
-    category: "build",
-    role: "独立开发",
-    status: "live",
-    tone: "coral",
-    mark: "P",
-    summary: "输入主题，快速得到大纲、配图与可编辑幻灯片，先消灭空白页。",
-    stack: ["JavaScript", "AI 文本生成", "模板系统"],
-    links: [
-      { label: "在线体验", url: "https://zhongxiaomi06-sudo.github.io/vibe_ppt_zxm12138/", primary: true },
-      { label: "查看源码", url: "https://github.com/zhongxiaomi06-sudo/vibe_ppt_zxm12138" },
+    "links": [
+      {
+        "label": "GitHub 源码",
+        "url": "https://github.com/zhongxiaomi06-sudo/wind-room",
+        "primary": true
+      }
     ],
-    brief: ["AI 驱动的 PPT 生成工具，输入主题后产出大纲、配图与可编辑幻灯片。"],
-    role_detail: ["设计主题到大纲、分页与配图的生成链", "完成前端编辑器与导出"],
+    "brief": [
+      "一组风铃有四个槽位。用户可以改变位置、材质和观看角度，通过阻尼摆动和音阶反馈感受同一次拨动。"
+    ],
+    "role_detail": [
+      "交互设计从手指落点开始，把屏幕拖拽转成空间位移。",
+      "松手后的余振和乐句让用户既能看见动作，也能听见反馈。"
+    ],
+    "featured": true,
+    "image": "assets/images/wind-room.webp",
+    "imagePosition": "center 38%"
   },
   {
-    id: "hackathon",
-    title: "宁波 AI 黑客松",
-    cn: "企业定制化赛事",
-    year: "2025–26",
-    category: "build",
-    role: "发起人 & 执行方负责人",
-    status: "doc",
-    tone: "yellow",
-    mark: "赛",
-    summary: "把企业真实命题、高校竞赛和赛后人才对接串成一场赛事。",
-    stack: ["赛事策划", "合作方案", "高校渠道", "执行统筹"],
-    links: [],
-    brief: ["面向宁波高校与数字化转型企业策划定制化 AI 黑客松，覆盖企业命题、高校招募、现场竞赛与赛后对接。"],
-    role_detail: ["设计企业、高校与执行团队三方合作模型", "负责合作方案、预算与跨校沟通", "规划覆盖 6 所高校、单场 30–40 支团队"],
+    "id": "xianjian",
+    "title": "弦间",
+    "cn": "AI 吉他陪练 · eazo 全球黑客松一等奖",
+    "year": "2026.07–08",
+    "category": "play",
+    "role": "团队项目 · 产品、调优评测、前端与部署",
+    "status": "prize",
+    "tone": "coral",
+    "mark": "弦",
+    "summary": "把视频、琴谱和三维手型放到同一条时间轴上，慢放时也能逐帧查看按弦位置。",
+    "stack": [
+      "音频分析",
+      "逐帧核对",
+      "3D 交互"
+    ],
+    "links": [
+      {
+        "label": "GitHub 源码",
+        "url": "https://github.com/zhongxiaomi06-sudo/xianjian-demo",
+        "primary": true
+      }
+    ],
+    "brief": [
+      "跟练时，手型与谱面对得上，谱面也可能与原视频不一致。需要分两次核对。"
+    ],
+    "role_detail": [
+      "我拆分练习流程、调试转谱、抽帧检查接触点，并处理变速和按弦高亮。",
+      "我负责产品定义、前端交互与部署，和队友共同完成了获奖作品。",
+      "双手三维重建由团队其他成员负责。仓库提供展示版。"
+    ],
+    "image": "assets/images/xianjian.webp"
   },
   {
-    id: "workshop",
-    title: "AIGC Workshop",
-    cn: "高校创意短片课程",
-    year: "2025",
-    category: "build",
-    role: "联合策划 · 社群运营",
-    status: "doc",
-    tone: "mint",
-    mark: "课",
-    summary: "把三小时 AIGC 创意短片活动拆成可以在不同高校复用的课程流程。",
-    stack: ["课程设计", "社群运营", "活动执行"],
-    links: [],
-    brief: ["联合 AIGC 平台、Emerge 甬现社群与政府部门，策划三小时创意短片 Workshop，并参与高校招募与活动执行。"],
-    role_detail: ["拆解教学、创作、点评和人才对接流程", "参与高校联络与社群运营", "协调平台、社群与高校多方执行"],
+    "id": "a-igent",
+    "title": "视频转教程 Agent",
+    "cn": "抖音黑客松 · 二等奖",
+    "year": "上海松江站",
+    "category": "build",
+    "role": "交互式教程项目",
+    "status": "prize",
+    "tone": "coral",
+    "mark": "点",
+    "summary": "把教学视频一键转成分步教程。用户跟着提示操作，少在视频和应用之间来回切换。",
+    "stack": [
+      "视频抽帧",
+      "步骤拆解",
+      "界面高亮"
+    ],
+    "links": [],
+    "brief": [
+      "我想解决一个很具体的问题。视频教到第三步，手机还停在第一步，用户只好反复暂停、回看、切换应用。"
+    ],
+    "role_detail": [
+      "从视频里找出关键画面，把连续操作拆成可以逐项跟随的步骤。",
+      "按操作顺序给出下一步提示，尝试用界面高亮标出目标控件。",
+      "该项目获抖音黑客松上海松江站二等奖。"
+    ]
   },
+  {
+    "id": "jiachi",
+    "title": "招聘数据复核",
+    "cn": "嘉驰国际 · 招聘工作台",
+    "year": "2026.11.10 入职",
+    "category": "build",
+    "role": "Agent 产品经理（实习）",
+    "status": "case",
+    "tone": "mint",
+    "mark": "核",
+    "summary": "当搜索结果看起来像答案，怎样区分证据充分、缺少来源和页面打不开？",
+    "stack": [
+      "数据质量",
+      "OCR 评测",
+      "人工复核"
+    ],
+    "links": [],
+    "brief": [
+      "人才寻访需要逐项追溯依据。姓名匹配并不能说明其余字段也有足够证据。我参与复核，分开记录证据不足和访问受阻的情况。"
+    ],
+    "role_detail": [
+      "逐项检查公开资料与字段的对应关系，保留需要人工判断的记录。",
+      "对比两种 OCR 方案，用词错误率、耗时和双栏阅读顺序判断文档识别效果。",
+      "核对批量导入时，把原件、解析条目和最终档案分开计数。针对扫描件拆分、同名和缺少映射的情况，保留人工复核项。",
+      "参与改进部署脚本，为中断的下载增加续传，并保留可回滚的历史版本。"
+    ]
+  },
+  {
+    "id": "robot-lab",
+    "title": "机器人实验",
+    "cn": "东方理工实验室 · 灵巧手方向",
+    "role": "研究实习 · 实验测试与数据整理",
+    "year": "2026.04–07",
+    "tone": "mint",
+    "mark": "手",
+    "stack": [
+      "机器狗",
+      "灵巧手",
+      "映射数据"
+    ],
+    "summary": "参与机器狗和灵巧手测试，整理灵巧手映射所需的实验数据。",
+    "brief": [
+      "团队在探索如何把动作映射到灵巧手上。测试过程中，需要把动作、数据和观察到的结果对应起来。"
+    ],
+    "role_detail": [
+      "参与机器狗和灵巧手的实际测试，协助核对实验结果。",
+      "我的工作集中在灵巧手映射环节的数据整理，为后续算法实验准备材料。"
+    ],
+    "links": [],
+    "category": "build",
+    "status": "case"
+  },
+  {
+    "id": "bank-review",
+    "title": "账户风险复核",
+    "cn": "金融科技 · 需求与验证方案",
+    "role": "需求访谈与方案整理",
+    "year": "2026.10–11",
+    "tone": "yellow",
+    "mark": "序",
+    "stack": [
+      "特征设计",
+      "风险排序",
+      "人工复核"
+    ],
+    "summary": "人手有限时，哪些账户最值得先看？从复核人员的工作量倒推排序方案。",
+    "brief": [
+      "与银行软件团队讨论如何在固定的人工复核量下，找到更多需要关注的账户。"
+    ],
+    "role_detail": [
+      "把近期行为、历史变化和规则命中作为排序依据，为每个结果保留可读的理由。",
+      "提出用模拟数据和保留标签做对比，在相同复核量下比较风险覆盖。当前处于方案阶段。"
+    ],
+    "links": [],
+    "category": "build",
+    "status": "plan"
+  },
+  {
+    "id": "finance-eval",
+    "title": "金融 AI 产品评测",
+    "cn": "研究工具 · 一致性检查",
+    "role": "产品试用与问题复现",
+    "year": "2026.10",
+    "tone": "blue",
+    "mark": "研",
+    "stack": [
+      "产品评测",
+      "跨页核对",
+      "异常反馈"
+    ],
+    "summary": "同一个判断在两个页面显示了相反的结论。怎样定位这类问题？",
+    "brief": [
+      "我从一只股票的快速诊断开始，再补入不同市场的标的和无效输入，检查研究工具在正常和失败路径上的表现。"
+    ],
+    "role_detail": [
+      "对照页面结果和请求返回，区分展示差异、请求失败与降级提示。",
+      "整理复现步骤、影响和验收建议，交付两份产品反馈。"
+    ],
+    "links": [],
+    "category": "build",
+    "status": "case"
+  },
+  {
+    "id": "kinex",
+    "title": "KINE//X",
+    "cn": "三维动作跟练",
+    "role": "运动交互项目记录",
+    "year": "2026.07",
+    "tone": "coral",
+    "mark": "动",
+    "stack": [
+      "Three.js",
+      "MediaPipe",
+      "动作对齐"
+    ],
+    "summary": "从多个角度看一段标准动作，再让摄像头里的练习动作与它逐帧对齐。",
+    "brief": [
+      "动作教学中，视频的单一拍摄角度容易遮挡手脚。原型将动作提取为可旋转、可慢放的骨骼轨迹。"
+    ],
+    "role_detail": [
+      "把标准视频转成时间序列，练习时通过摄像头获取姿态关键点。",
+      "对齐后查看关节差异，回放需要调整的动作片段。"
+    ],
+    "links": [],
+    "category": "play",
+    "status": "proto"
+  },
+  {
+    "id": "wowland",
+    "title": "WowLand",
+    "cn": "抖音校园 · 宁波大学站",
+    "year": "2026.10–11",
+    "category": "life",
+    "role": "校内主办团队 · 组织协调",
+    "status": "case",
+    "tone": "yellow",
+    "mark": "岛",
+    "summary": "从企业合作到造世界编辑器教学，宁波大学站线下共 117 人到场。",
+    "stack": [
+      "校园活动",
+      "企业合作",
+      "技术教学"
+    ],
+    "links": [],
+    "brief": [
+      "「百校造百岛」让同学们在一次线下活动里接触造世界编辑器。场地、招募和教学安排需要一起推进。"
+    ],
+    "role_detail": [
+      "我对接企业赞助与校内场地，协调招募和技术教学安排。",
+      "活动后跟进决算，分别核对预算、到场记录和实际支出。"
+    ]
+  },
+  {
+    "id": "hydrogen",
+    "title": "氢能互动展厅",
+    "cn": "手势控制的三维信息展示",
+    "role": "空间交互项目记录",
+    "year": "2026",
+    "tone": "blue",
+    "mark": "氢",
+    "stack": [
+      "Three.js",
+      "MediaPipe",
+      "手势识别"
+    ],
+    "summary": "隔着摄像头，用手势控制三维能量核心，切换展示信息。",
+    "brief": [
+      "原型把摄像头捕捉到的手部关键点映射到展厅中的交互。"
+    ],
+    "role_detail": [
+      "以几何规则区分六类手势，将识别结果用于浏览三维场景。",
+      "展厅以交互演示为主，画面用于说明概念。"
+    ],
+    "links": [
+      {
+        "label": "GitHub 源码",
+        "url": "https://github.com/zhongxiaomi06-sudo/hydrogen-ai-nexus",
+        "primary": true
+      }
+    ],
+    "category": "play",
+    "status": "proto"
+  },
+  {
+    "id": "lucky-link",
+    "title": "Lucky Link",
+    "cn": "手机链碰撞与消除",
+    "role": "互动游戏项目记录",
+    "year": "2026",
+    "tone": "mint",
+    "mark": "链",
+    "stack": [
+      "Canvas",
+      "Three.js",
+      "Web Audio"
+    ],
+    "summary": "把配饰投进容器，观察碰撞、同款消除和收藏奖励。",
+    "brief": [
+      "手机链的摆放有随机性，游戏需要在物理运动和明确的消除条件之间取得平衡。"
+    ],
+    "role_detail": [
+      "用固定时间步处理物体运动，单帧限制更新次数。",
+      "在奖励揭晓后保留本地收藏记录。"
+    ],
+    "links": [
+      {
+        "label": "GitHub 源码",
+        "url": "https://github.com/zhongxiaomi06-sudo/lucky-link",
+        "primary": true
+      }
+    ],
+    "category": "play",
+    "status": "proto"
+  },
+  {
+    "id": "framebound",
+    "title": "Framebound",
+    "cn": "本地影片手帐",
+    "role": "影像工具项目记录",
+    "year": "2026",
+    "tone": "yellow",
+    "mark": "映",
+    "stack": [
+      "React",
+      "Canvas",
+      "本地存储"
+    ],
+    "summary": "把一部看过的电影记下来，换一种版式，再做成竖幅手帐。",
+    "brief": [
+      "记录时先固定影片信息，避免后续修改影响过去的条目。"
+    ],
+    "role_detail": [
+      "从影片搜索、信息修正到本地存档，提供三种版式。",
+      "提供 1080 × 1920 PNG 的导出路径。"
+    ],
+    "links": [
+      {
+        "label": "GitHub 源码",
+        "url": "https://github.com/zhongxiaomi06-sudo/framebound",
+        "primary": true
+      }
+    ],
+    "category": "play",
+    "status": "proto"
+  },
+  {
+    "id": "photo-alive",
+    "title": "Photo Alive Studio",
+    "cn": "照片动效工作室",
+    "role": "eazo 影像交互",
+    "year": "2026",
+    "tone": "coral",
+    "mark": "影",
+    "stack": [
+      "Canvas",
+      "MediaRecorder",
+      "IndexedDB"
+    ],
+    "summary": "让静止的照片动起来，预览不同效果，再选择保存方式。",
+    "brief": [
+      "将图像绘制与录制分开，先在画布上预览运动效果，再选择导出的形式。"
+    ],
+    "role_detail": [
+      "尝试通过逐帧采集制作动图，也可走浏览器视频录制路径。",
+      "用本地存储管理创作记录。"
+    ],
+    "links": [
+      {
+        "label": "GitHub 源码",
+        "url": "https://github.com/zhongxiaomi06-sudo/photo-alive-studio",
+        "primary": true
+      }
+    ],
+    "category": "play",
+    "status": "proto"
+  },
+  {
+    "id": "suzhou",
+    "title": "墙、树、月、灯",
+    "cn": "苏州 · 摄影手记",
+    "year": "组照",
+    "category": "life",
+    "role": "个人摄影",
+    "status": "note",
+    "tone": "blue",
+    "mark": "月",
+    "summary": "同一片蓝天，先被屋脊切开，再留一点位置给月亮。最后把目光收回到一盏灯。",
+    "stack": [
+      "建筑",
+      "自然光",
+      "组照"
+    ],
+    "links": [],
+    "brief": [
+      "我喜欢城里的小景。把四个画面排在一起时，我先找形状之间的联系，再看光线怎样变化。"
+    ],
+    "role_detail": [
+      "墙 · 从圆洞看进去，树和石凳都有了边框。",
+      "天和树 · 屋脊在白墙和蓝天之间划出一条斜线。",
+      "月 · 枝条退到边缘，给一弯月亮留下大片蓝色。",
+      "灯 · 从室外的冷色，回到暗木头里的一点暖光。"
+    ]
+  },
+  {
+    "id": "microgrid",
+    "title": "微网购电与储能",
+    "cn": "数学建模 · 2026 国赛 C 题",
+    "year": "2026",
+    "category": "study",
+    "role": "赛题研究记录",
+    "status": "study",
+    "tone": "mint",
+    "mark": "电",
+    "summary": "光伏发电量和用电量都在变。前一天买多少电，第二天该怎样调整？",
+    "stack": [
+      "线性规划",
+      "场景抽样",
+      "CVaR"
+    ],
+    "links": [],
+    "brief": [
+      "全天被分成 144 个十分钟时段。先按已知供需建立购电与储能模型，再让负荷、光伏和电价带上不确定性。"
+    ],
+    "role_detail": [
+      "从历史序列提取趋势与周期，用抽样产生 300 个场景，再聚为 10 个代表场景。",
+      "在日前安排之外，比较一天四次更新光伏预报时的调整方法。成本来自赛题仿真。"
+    ]
+  },
+  {
+    "id": "credit",
+    "title": "企业信贷决策",
+    "cn": "金融工程 · 2020 国赛 C 题复练",
+    "year": "历年题",
+    "category": "study",
+    "role": "建模训练",
+    "status": "study",
+    "tone": "yellow",
+    "mark": "贷",
+    "summary": "企业没有历史信贷记录，还能从哪些数据判断经营情况？",
+    "stack": [
+      "TOPSIS",
+      "LightGBM",
+      "情景分析"
+    ],
+    "links": [],
+    "brief": [
+      "题目给出 123 家有信贷记录和 302 家无记录的企业。先从发票整理经营指标，再比较有无历史标签时能用的证据。"
+    ],
+    "role_detail": [
+      "从指标评价走向额度分配，观察外部冲击如何改变决策。",
+      "样本来自训练题，结论只讨论建模假设。"
+    ]
+  },
+  {
+    "id": "battery",
+    "title": "手机续航预测",
+    "cn": "数学建模 · 2026 MCM A 题",
+    "year": "2026",
+    "category": "study",
+    "role": "赛题研究记录",
+    "status": "study",
+    "tone": "coral",
+    "mark": "时",
+    "summary": "同一块手机电池，为什么换一种使用方式，剩余时间就会不同？",
+    "stack": [
+      "负载建模",
+      "数值积分",
+      "敏感性分析"
+    ],
+    "links": [],
+    "brief": [
+      "把使用场景转换成随时间变化的负载，再联合电路与温度模型估计手机可以继续运行多久。"
+    ],
+    "role_detail": [
+      "从使用状态的切换观察耗电速度。",
+      "比较关机条件和参数改变对预测值的影响。"
+    ]
+  },
+  {
+    "id": "weird-matter",
+    "title": "Weird Matter Lab",
+    "cn": "二维物质实验沙盒",
+    "year": "2026",
+    "category": "play",
+    "role": "eazo 互动应用开发",
+    "status": "proto",
+    "tone": "mint",
+    "mark": "物质",
+    "summary": "在网格里画出材料，搅动或暂停，逐步看清相邻格子之间的变化。",
+    "stack": [
+      "Web Worker",
+      "Canvas",
+      "TypeScript"
+    ],
+    "links": [
+      {
+        "label": "GitHub 源码",
+        "url": "https://github.com/zhongxiaomi06-sudo/weird-matter-lab",
+        "primary": true
+      }
+    ],
+    "brief": [
+      "把 256×144 网格的计算放进 Worker，让界面专注于绘制与输入。"
+    ],
+    "role_detail": [
+      "材料与挑战分别放进配置表，包含 72 种材料与 30 项挑战。",
+      "用暂停和单步区分绘制、网格更新与反应规则。"
+    ],
+    "image": "assets/images/weird-matter.webp"
+  },
+  {
+    "id": "worldcup",
+    "title": "环球足球赛 2026",
+    "cn": "60 秒浏览器足球",
+    "year": "2026",
+    "category": "play",
+    "role": "浏览器小游戏",
+    "status": "proto",
+    "tone": "mint",
+    "mark": "球",
+    "summary": "用键盘控制球员，试着在一分钟内完成一次射门。",
+    "stack": [
+      "Canvas",
+      "键盘交互",
+      "HTML5"
+    ],
+    "links": [
+      {
+        "label": "GitHub 源码",
+        "url": "https://github.com/zhongxiaomi06-sudo/usmexcan-worldcup-2026",
+        "primary": true
+      }
+    ],
+    "brief": [
+      "把足球比赛压缩成一个单局小游戏，让方向与时机成为主要操作。"
+    ],
+    "role_detail": [
+      "用二维画布呈现球场与球员，处理键盘输入和回合计时。",
+      "造世界里的三维足球是另一个版本。"
+    ],
+    "image": "assets/images/worldcup.webp"
+  },
+  {
+    "id": "xiaoya",
+    "title": "小雅",
+    "cn": "macOS 桌面宠物",
+    "year": "2026",
+    "category": "play",
+    "role": "桌面交互原型",
+    "status": "proto",
+    "tone": "coral",
+    "mark": "小雅",
+    "summary": "一只住在屏幕边缘的小伙伴，会根据互动改变动作。",
+    "stack": [
+      "Swift",
+      "macOS",
+      "动画状态"
+    ],
+    "links": [
+      {
+        "label": "GitHub 源码",
+        "url": "https://github.com/zhongxiaomi06-sudo/xiaoya-desktop-pet",
+        "primary": true
+      }
+    ],
+    "brief": [
+      "把喂食、好感度和对话收进一个小浮窗。"
+    ],
+    "role_detail": [
+      "用状态切换组织动画，探索窗口边缘的动作反馈。"
+    ]
+  },
+  {
+    "id": "submet",
+    "title": "Subnet：暗流",
+    "cn": "多人经济博弈",
+    "year": "2025–26",
+    "category": "play",
+    "role": "网页游戏原型",
+    "status": "proto",
+    "tone": "mint",
+    "mark": "流",
+    "summary": "七个人在信息不对称的房间里选择合作、质押或背叛。",
+    "stack": [
+      "Socket.IO",
+      "Express",
+      "博弈设计"
+    ],
+    "links": [
+      {
+        "label": "GitHub 源码",
+        "url": "https://github.com/zhongxiaomi06-sudo/submet",
+        "primary": true
+      }
+    ],
+    "brief": [
+      "角色能力、收益和背叛成本影响玩家的决定。"
+    ],
+    "role_detail": [
+      "用实时房间组织多人状态，继续探索结算规则与公平性。"
+    ]
+  },
+  {
+    "id": "nietzsche",
+    "title": "尼采数字分身",
+    "cn": "角色对话与电影卡片",
+    "year": "2026",
+    "category": "play",
+    "role": "叙事交互原型",
+    "status": "proto",
+    "tone": "coral",
+    "mark": "哲",
+    "summary": "把人物设定和电影片段放进同一个对话界面。",
+    "stack": [
+      "TypeScript",
+      "角色设定",
+      "对话界面"
+    ],
+    "links": [
+      {
+        "label": "GitHub 源码",
+        "url": "https://github.com/zhongxiaomi06-sudo/nietzsche-ai-cinema",
+        "primary": true
+      }
+    ],
+    "brief": [
+      "从一张电影卡片开始，探索角色视角如何改变对话。"
+    ],
+    "role_detail": [
+      "拆分叙事界面、角色设定与模型请求。"
+    ]
+  },
+  {
+    "id": "eazo",
+    "title": "Eazo 互动实验",
+    "cn": "影像、时间与空间",
+    "year": "2026.08–10",
+    "category": "play",
+    "role": "Mini App 开发实习生",
+    "status": "proto",
+    "tone": "blue",
+    "mark": "玩",
+    "summary": "从照片动效到纪念票根，尝试让一个页面只讲清一种交互。",
+    "stack": [
+      "TypeScript",
+      "移动交互",
+      "Canvas"
+    ],
+    "links": [
+      {
+        "label": "互动应用合集",
+        "url": "https://github.com/zhongxiaomi06-sudo/eazo-five-experiences",
+        "primary": true
+      },
+      {
+        "label": "滚动到太空",
+        "url": "https://github.com/zhongxiaomi06-sudo/eazo-scroll-to-space-v2",
+        "primary": false
+      },
+      {
+        "label": "纪念票根",
+        "url": "https://github.com/zhongxiaomi06-sudo/keepsake-ticket",
+        "primary": false
+      },
+      {
+        "label": "时间分配",
+        "url": "https://github.com/zhongxiaomi06-sudo/ideal-day-lab",
+        "primary": false
+      },
+      {
+        "label": "同年人物",
+        "url": "https://github.com/zhongxiaomi06-sudo/who-shared-the-year",
+        "primary": false
+      },
+      {
+        "label": "历史图谱",
+        "url": "https://github.com/zhongxiaomi06-sudo/who-shared-the-year-atlas",
+        "primary": false
+      },
+      {
+        "label": "地球可视化",
+        "url": "https://github.com/zhongxiaomi06-sudo/live-birth-globe",
+        "primary": false
+      },
+      {
+        "label": "音乐循环",
+        "url": "https://github.com/zhongxiaomi06-sudo/y2k-loop-lab",
+        "primary": false
+      },
+      {
+        "label": "口红调色",
+        "url": "https://github.com/zhongxiaomi06-sudo/lipstick-atelier",
+        "primary": false
+      },
+      {
+        "label": "生活场景",
+        "url": "https://github.com/zhongxiaomi06-sudo/eazo-life-elsewhere-now",
+        "primary": false
+      },
+      {
+        "label": "论文排版",
+        "url": "https://github.com/zhongxiaomi06-sudo/academic-paper-reader",
+        "primary": false
+      }
+    ],
+    "brief": [
+      "一组围绕照片、人物和时间的移动端小实验。"
+    ],
+    "role_detail": [
+      "从主题拆解开始，设计单场景反馈并适配移动端。",
+      "照片动效探索 Canvas 采帧、本地保存与视频导出。"
+    ]
+  },
+  {
+    "id": "talentmatch",
+    "title": "TalentMatch",
+    "cn": "人岗匹配实验",
+    "year": "2026",
+    "category": "build",
+    "role": "人岗匹配流程与测试",
+    "status": "proto",
+    "tone": "mint",
+    "mark": "T",
+    "summary": "从简历字段到岗位匹配，逐步定位一条推荐在哪个环节发生偏差。",
+    "stack": [
+      "FastAPI",
+      "React",
+      "XGBoost"
+    ],
+    "links": [],
+    "brief": [
+      "拆开简历解析、字段提取、匹配与路由。"
+    ],
+    "role_detail": [
+      "结合自动化测试和独立验证脚本检查不同环节的输出。"
+    ]
+  },
+  {
+    "id": "smart-clone-0g",
+    "title": "智慧分身",
+    "cn": "个人记忆检索",
+    "year": "2026",
+    "category": "build",
+    "role": "架构与接入探索",
+    "status": "proto",
+    "tone": "blue",
+    "mark": "0G",
+    "summary": "试着把日志、检索与对话连起来，回看一段记忆来自哪里。",
+    "stack": [
+      "Python",
+      "0G",
+      "检索"
+    ],
+    "links": [],
+    "brief": [
+      "把日志视作可查询的资料，探索存储与对话之间的边界。"
+    ],
+    "role_detail": [
+      "梳理转写、权限与备份的关系，区分本地与云端路径。"
+    ]
+  },
+  {
+    "id": "vibe-ppt",
+    "title": "VibePPT",
+    "cn": "演示文稿界面",
+    "year": "2026",
+    "category": "build",
+    "role": "前端交互原型",
+    "status": "proto",
+    "tone": "coral",
+    "mark": "P",
+    "summary": "试验多页切换、主题选择和生成进度的界面反馈。",
+    "stack": [
+      "JavaScript",
+      "页面状态",
+      "主题切换"
+    ],
+    "links": [
+      {
+        "label": "GitHub 源码",
+        "url": "https://github.com/zhongxiaomi06-sudo/vibe_ppt_zxm12138",
+        "primary": true
+      }
+    ],
+    "brief": [
+      "探索生成式演示工具的编辑流程。"
+    ],
+    "role_detail": [
+      "现阶段展示页面状态与交互，生成和文件导出仍是后续方向。"
+    ]
+  },
+  {
+    "id": "hackathon",
+    "title": "宁波 AI 黑客松",
+    "cn": "高校与企业合作方案",
+    "year": "2025–26",
+    "category": "life",
+    "role": "活动方案策划",
+    "status": "plan",
+    "tone": "yellow",
+    "mark": "赛",
+    "summary": "如果题目来自企业，高校团队在短时间里能交付什么？",
+    "stack": [
+      "赛事策划",
+      "预算",
+      "高校合作"
+    ],
+    "links": [],
+    "brief": [
+      "把企业出题、高校招募和团队执行拆成不同职责。"
+    ],
+    "role_detail": [
+      "整理题目、预算、作品反馈与人才对接流程。"
+    ]
+  },
+  {
+    "id": "workshop",
+    "title": "AIGC Workshop",
+    "cn": "高校创意短片课程",
+    "year": "2025",
+    "category": "life",
+    "role": "课程联合策划",
+    "status": "plan",
+    "tone": "mint",
+    "mark": "课",
+    "summary": "把三小时分给示范、动手拍片和小组点评。",
+    "stack": [
+      "课程设计",
+      "短片创作",
+      "社群"
+    ],
+    "links": [],
+    "brief": [
+      "一份面向高校的短片工作坊方案。"
+    ],
+    "role_detail": [
+      "安排教学、创作和反馈的时间，规划高校联络方式。"
+    ]
+  }
 ];
 
-const STATUS_LABEL = { live: "在线体验", repo: "源码项目", doc: "项目记录" };
-const CATEGORY_LABEL = { play: "好玩", build: "工程" };
+const STATUS_LABEL = { case: "实践记录", proto: "项目原型", tool: "个人工具", award: "团队获奖", prize: "竞赛获奖", study: "建模笔记", plan: "方案", note: "摄影手记" };
+const CATEGORY_LABEL = { featured: "精选", build: "Agent 与工程", play: "3D 与互动", study: "数学建模", life: "摄影与校园", all: "全部" };
 
 function primaryLink(project) {
   return project.links.find((link) => link.primary) || project.links[0];

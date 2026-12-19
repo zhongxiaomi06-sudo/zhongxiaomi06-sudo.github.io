@@ -5,7 +5,7 @@
   const randomButton = document.getElementById("randomBtn");
   const gachaCard = document.getElementById("gachaCard");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let currentPick = "xianshu";
+  let currentPick = "wind-room";
   let swapTimer;
 
   function cardHTML(project, index) {
@@ -28,21 +28,24 @@
   }
 
   function renderProjects(filter) {
-    const projects = filter === "all" ? PROJECTS : PROJECTS.filter((project) => project.category === filter);
+    const projects = filter === "all" ? PROJECTS : PROJECTS.filter((project) => filter === "featured" ? project.featured : project.category === filter);
     grid.innerHTML = projects.map(cardHTML).join("");
-    const label = filter === "all" ? "全部" : filter === "play" ? "好玩" : "工程";
-    count.textContent = `${label}分类 · ${projects.length} 件作品`;
+    grid.querySelectorAll('a[href^="project.html?p="]').forEach(a => a.href += "&from=" + filter);
+    const label = CATEGORY_LABEL[filter];
+    count.textContent = `${label} · ${projects.length} 件作品`;
   }
 
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
       filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-      renderProjects(button.dataset.filter);
+      const filter = button.dataset.filter;
+      renderProjects(filter);
+      try { history.replaceState(null, "", "?filter=" + filter + "#projects"); } catch {}
     });
   });
 
   function paintPick(project) {
-    const link = primaryLink(project);
+    const link = {url: "project.html?p=" + project.id, label: "作品详情"};
     document.getElementById("gachaCover").innerHTML = coverHTML(project, { eager: true });
     document.getElementById("gachaType").textContent = `${project.cn} · ${STATUS_LABEL[project.status]}`;
     document.getElementById("gachaTitle").textContent = project.title;
@@ -50,7 +53,7 @@
     const gachaLink = document.getElementById("gachaLink");
     gachaLink.href = link.url;
     gachaLink.innerHTML = `${link.label} <span aria-hidden="true">↗</span>`;
-    gachaLink.setAttribute("aria-label", `${link.label}：${project.title}（新窗口打开）`);
+    gachaLink.setAttribute("aria-label", `${link.label}，${project.title}`);
     currentPick = project.id;
   }
 
@@ -67,7 +70,7 @@
   }
 
   randomButton.addEventListener("click", () => {
-    const playable = PROJECTS.filter((project) => project.category === "play" && project.status === "live");
+    const playable = PROJECTS.filter((project) => project.featured);
     const choices = playable.filter((project) => project.id !== currentPick);
     const pool = choices.length ? choices : playable;
     const project = pool[Math.floor(Math.random() * pool.length)];
@@ -76,5 +79,8 @@
 
   gachaCard.addEventListener("animationend", () => gachaCard.classList.remove("is-swapping"));
   updatePick(PROJECTS.find((project) => project.id === currentPick), false);
-  renderProjects("play");
+  const requested = new URLSearchParams(location.search).get("filter");
+  const filter = filterButtons.some(b => b.dataset.filter === requested) ? requested : "featured";
+  filterButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
+  renderProjects(filter);
 })();
