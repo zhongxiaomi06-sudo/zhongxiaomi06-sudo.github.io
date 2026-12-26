@@ -42,7 +42,10 @@
   });
 
   function paintPick(project) {
-    const link = primaryLink(project);
+    const link = primaryLink(project) || {
+      url: `project.html?p=${project.id}`,
+      label: "作品详情",
+    };
     document.getElementById("gachaCover").innerHTML = coverHTML(project, { eager: true });
     document.getElementById("gachaType").textContent = `${project.cn} · ${STATUS_LABEL[project.status]}`;
     document.getElementById("gachaTitle").textContent = project.title;
