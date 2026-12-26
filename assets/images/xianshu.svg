@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 510">
+ <defs>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3"/></filter>
+  <filter id="edge"><feTurbulence baseFrequency=".035 .09" numOctaves="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="12"/></filter>
+  <pattern id="lines" width="120" height="14" patternUnits="userSpaceOnUse"><path d="M0 3h53m21 0h46M14 10h70m7 0h10" stroke="#fae9bc" stroke-width="2"/></pattern>
+  <path id="bird" d="M0 0q14 -4 21 5Q29 -9 44 -11Q29 -5 22 11Q13 2 0 0" fill="#132f3b"/>
+ </defs>
+ <path fill="#f8e7bd" d="M0 0h900v510H0z"/>
+ <circle cx="613" cy="196" r="154" fill="#ee5836"/>
+ <g filter="url(#edge)">
+  <path fill="#9cad99" d="M0 272L87 238 151 262 224 246 311 270 377 222 403 219 427 204 484 243 510 241 563 267 638 238 716 250 818 162 910 158V346H0Z"/>
+  <path fill="#507b78" d="M910 88L820 138 771 197 745 206 696 253 659 266 628 293 553 318H910ZM0 273L59 243 125 284 147 276 193 302 269 275 328 288 372 304 458 320H0Z"/>
+  <path fill="#183f4c" d="M910 152L856 165 813 226 762 243 735 288 701 293 652 316 568 331H910ZM0 274L84 293 113 309 245 322 311 338H0Z"/>
+ </g>
+ <path fill="#74a09a" d="M0 317H900V510H0Z"/>
+ <path fill="#ef7545" d="M526 317h162l-41 22 54 6-66 12 44 7-80 17 36 13-47 25-66-24 30-16-55-10 59-11-39-10 36-11Z"/>
+ <path fill="url(#lines)" d="M0 317H900V510H0Z"/>
+ <path fill="#173f49" d="M0 321l348 23-289 8 223 22-282 2zm900 10-210 17 210 4z"/>
+ <g fill="#102e3b">
+  <path d="M409 407q96 18 222-6l-26 20H437Z"/>
+  <path d="M507 279v133" stroke="#102e3b" stroke-width="5"/>
+  <path d="M501 287q-44 53-66 104l66 6Z" fill="#fff1cc"/>
+  <path d="M498 300l-52 88 52 5" fill="none" stroke="#ae7750" stroke-width="2"/>
+  <circle cx="558" cy="371" r="7"/><path d="M544 369l14-9 15 9Z"/>
+  <path d="M554 378q-2 18-22 31l39-2-9-30Z" fill="#ba3723"/>
+  <path d="M552 382l94 50" stroke="#102e3b" stroke-width="3"/>
+  <path d="M-10 357l82 41 60-3 81 41 172 28-46 8 207 48H-10Zm920 14-72 23-62 37-134 25 69 2-145 32-116 30h460Z" filter="url(#edge)"/>
+ </g>
+ <use href="#bird" x="369" y="129"/><use href="#bird" transform="translate(429 93) scale(.7)"/><use href="#bird" transform="translate(419 149) scale(.45)"/>
+ <g fill="#132f3b" font-family="Kaiti SC,STKaiti,Songti SC,serif">
+  <text x="92" y="168" font-weight="bold" font-size="120" letter-spacing="8">献书</text>
+  <text x="103" y="218" font-size="23" letter-spacing="9">东晋护书记</text>
+  <rect x="278" y="192" width="51" height="32" rx="3" fill="#d64b31"/>
+  <text x="283" y="215" font-size="20" fill="#fff1cc">叙事</text>
+ </g>
+ <path filter="url(#grain)" opacity=".34" style="mix-blend-mode:multiply" d="M0 0h900v510H0z"/>
+</svg>

@@ -3,67 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>钟笑咪 · Agent 开发与交互作品</title>
-  <meta name="description" content="宁波大学钟笑咪的个人作品集。招聘 Agent、任务编排、机甲桌宠、3D 交互、摄影与数学建模。">
-  <meta property="og:title" content="钟笑咪 · Agent 开发与交互作品">
-  <meta property="og:description" content="从招聘决策到可以拨动的风铃，看看我怎样把想法做成工具与交互。">
+  <title>钟笑咪的好奇心手账</title>
+  <meta name="description" content="钟笑咪的互动作品集：叙事游戏、浏览器足球、AI 吉他陪练、桌面宠物与 Agent 工程。点开就能体验。">
+  <meta property="og:title" content="钟笑咪的好奇心手账">
+  <meta property="og:description" content="游戏、音乐、桌宠和一些认真做的 AI 系统。先挑一个玩玩。">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FFD75E'/%3E%3Cpath d='M19 39c4 7 20 7 26-2' fill='none' stroke='%2317213A' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='24' r='4' fill='%2317213A'/%3E%3Ccircle cx='43' cy='24' r='4' fill='%2317213A'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&family=Space+Mono:wght@400;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/MaShanZheng.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
   <a class="skip-link" href="#projects">跳到作品列表</a>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="返回首页">
-      <span class="brand-face" aria-hidden="true"><i></i><i></i></span>
+    <a class="brand" href="index.html" aria-label="钟笑咪的好奇心手账，返回首页">
+      <svg viewBox="0 0 56 56" aria-hidden="true" width="48" height="48">
+        <g transform="rotate(-13 28 28)">
+          <ellipse cx="28" cy="12" rx="6.1" ry="11.7" fill="#ee4327" transform="rotate(0 28 28)"/><ellipse cx="28" cy="12" rx="6.1" ry="11.7" fill="#ee4327" transform="rotate(30 28 28)"/><ellipse cx="28" cy="12" rx="6.1" ry="11.7" fill="#ee4327" transform="rotate(60 28 28)"/><ellipse cx="28" cy="12" rx="6.1" ry="11.7" fill="#ee4327" transform="rotate(90 28 28)"/><ellipse cx="28" cy="12" rx="6.1" ry="11.7" fill="#ee4327" transform="rotate(120 28 28)"/><ellipse cx="28" cy="12" rx="6.1" ry="11.7" fill="#ee4327" transform="rotate(150 28 28)"/><ellipse cx="28" cy="12" rx="6.1" ry="11.7" fill="#ee4327" transform="rotate(180 28 28)"/><ellipse cx="28" cy="12" rx="6.1" ry="11.7" fill="#ee4327" transform="rotate(210 28 28)"/><ellipse cx="28" cy="12" rx="6.1" ry="11.7" fill="#ee4327" transform="rotate(240 28 28)"/><ellipse cx="28" cy="12" rx="6.1" ry="11.7" fill="#ee4327" transform="rotate(270 28 28)"/><ellipse cx="28" cy="12" rx="6.1" ry="11.7" fill="#ee4327" transform="rotate(300 28 28)"/><ellipse cx="28" cy="12" rx="6.1" ry="11.7" fill="#ee4327" transform="rotate(330 28 28)"/>
+          <circle cx="28" cy="28" r="16" fill="#ee4327"/>
+          <path d="M23 22v5m7-2 6-2m-16 9q9 10 17-1" fill="none" stroke="#fff9e9" stroke-width="2.8" stroke-linecap="round"/>
+        </g>
+      </svg>
       <span>钟笑咪<small>ASHLEY ZHONG</small></span>
     </a>
     <nav aria-label="主导航">
-      <a href="#experience">实习</a>
-      <a href="#events">竞赛</a>
       <a href="#projects">作品</a>
-      <a href="#code">源码</a>
+      <a href="#experience">经历</a>
       <a href="#about">关于我</a>
+      <a href="#contact">联系我 ↗</a>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-copy">
-        <p class="eyebrow"><span></span> ASHLEY'S PLAYGROUND · 2026</p>
-        <h1 id="heroTitle">做 Agent<br><em>玩交互。</em></h1>
-        <p class="hero-intro">我是钟笑咪，宁波大学本科生。<br>我做招聘 Agent 和编程工具，<br>也给风铃配声音，给机器人编动作。</p>
-        <div class="hero-actions">
-          <button class="button button-primary" id="randomBtn" type="button">帮我抽一个 <span aria-hidden="true">↻</span></button>
-          <a class="button button-quiet" href="#projects">看作品 <span aria-hidden="true">↓</span></a>
+        <p class="eyebrow">ASHLEY’S CURIOSITY JOURNAL</p>
+        <h1 id="heroTitle">要不，<br><em>试试看？<svg aria-hidden="true" viewBox="0 0 400 34"><path d="M6 26Q151 -3 387 12Q228 9 99 28"/></svg></em></h1>
+        <p class="intro">嗨，我是钟笑咪，在宁波大学读大二。<br>拍照时喜欢在一大片天里找月亮，<br>写代码时想知道，风能不能吹进屏幕里。</p>
+        <div class="actions">
+          <button id="randomBtn" type="button" aria-haspopup="dialog">抽一颗扭蛋 <span aria-hidden="true">↻</span></button>
+          <a href="#projects">翻翻作品 ↓</a>
         </div>
-        <p class="hero-note"><a href="#experience">4 段实习</a>　·　<a href="#events">竞赛与活动</a>　·　<a href="#code">浏览 GitHub 源码 ↗</a></p>
       </div>
-
-      <div class="pick-machine" aria-label="随机作品推荐">
-        <div class="machine-head">
-          <span>TODAY'S PICK</span>
-          <span class="machine-light">READY</span>
-        </div>
-        <div class="machine-screen" id="gachaCard" aria-live="polite">
-          <div id="gachaCover"></div>
-          <div class="pick-copy">
-            <p class="pick-label" id="gachaType">3D 交互</p>
-            <h2 id="gachaTitle">Wind Room</h2>
+      <button class="machine-knob" type="button" aria-label="转动扭蛋机，随机抽一件作品" aria-haspopup="dialog">
+        <img src="assets/images/daydream.webp" alt="一台装着天空、金鱼和小小世界的扭蛋机" fetchpriority="high" width="1024" height="1024">
+        <span aria-hidden="true"><svg viewBox="0 0 94 58"><path d="M90 6Q82 49 9 40M26 27 6 40 24 54"/></svg>扭一下！</span>
+      </button>
+      <dialog id="gachaCard" aria-labelledby="gachaTitle">
+        <div class="ticket">
+          <div class="ticket-header"><span id="gachaType"></span><button type="button" aria-label="收起扭蛋" id="closePick">×</button></div>
+          <div aria-live="polite" aria-atomic="true" id="pickContent">
+            <div id="gachaCover"></div>
+            <h2 id="gachaTitle"></h2>
             <p id="gachaSummary"></p>
           </div>
+          <div class="ticket-foot"><a id="gachaLink">翻开这一页 →</a><button id="again" type="button">再抽一颗 ↻</button></div>
         </div>
-        <div class="machine-foot">
-          <a class="pick-link" id="gachaLink" href="project.html?p=wind-room">作品详情 <span aria-hidden="true">↗</span></a>
-          <div class="machine-knob" aria-hidden="true"><span></span></div>
+      </dialog>
+    </section>
+
+    <section class="projects-section" id="projects" aria-labelledby="projectsTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> FIELD NOTES</p>
+          <h2 id="projectsTitle">最近在折腾什么？</h2>
+
         </div>
-        <span class="machine-caption" aria-hidden="true">TURN AN IDEA INTO SOMETHING FUN</span>
+        <div class="filters" role="group" aria-label="筛选作品类型">
+          <button type="button" data-filter="featured" aria-pressed="true">精选</button>
+          <button type="button" data-filter="play" aria-pressed="false">好玩的</button>
+          <button type="button" data-filter="build" aria-pressed="false">做工程</button>
+          <button type="button" data-filter="study" aria-pressed="false">数学建模</button>
+          <button type="button" data-filter="life" aria-pressed="false">摄影与校园</button>
+          <button type="button" data-filter="all" aria-pressed="false">全部</button>
+        </div>
       </div>
-      <div class="hero-doodle doodle-one" aria-hidden="true"></div>
-      <div class="hero-doodle doodle-two" aria-hidden="true"></div>
+      <p class="results-count" id="resultsCount" aria-live="polite"></p>
+      <div class="project-grid" id="projectGrid"></div>
+      <noscript><p>请开启 JavaScript 浏览作品，或直接访问 <a href="https://github.com/zhongxiaomi06-sudo">我的 GitHub</a>。</p></noscript>
     </section>
 
     <section class="journey" id="experience" aria-labelledby="exp-title">
@@ -86,7 +102,7 @@
           <li><span class="period">2026.06 – 11</span><div>
             <h3>TTC</h3><strong>Agent 工程实习生</strong>
             <p>跟随招聘顾问梳理接单、寻访和推荐流程，参与产品设计、核心开发与联调，带领 4 名实习生分工协作。</p>
-            <div class="jump"><a href="project.html?p=brainx">BrainX →</a><a href="project.html?p=talentmatch">人岗匹配 →</a></div>
+            <div class="jump"><a href="project.html?p=brainx">BrainX →</a></div>
           </div></li>
           <li><span class="period">2026.04 – 07</span><div>
             <h3>东方理工实验室</h3><strong>机器人研究实习 · 灵巧手方向</strong>
@@ -105,7 +121,7 @@
             <span class="ribbon">一等奖</span><div><small>eazo 全球黑客松</small>
             <h3>弦间 · AI 吉他陪练 →</h3><p>负责产品设计、转谱调优、评测、前端交互与部署，队友负责三维手部重建。</p></div>
           </a></li>
-          <li><a href="project.html?p=a-igent">
+          <li><a href="project.html?p=video-guide">
             <span class="ribbon">二等奖</span><div><small>抖音黑客松 · 上海松江站</small>
             <h3>视频转教程 Agent →</h3><p>从教学视频提取关键画面，把连续操作转成可以逐步跟随的提示。</p></div>
           </a></li>
@@ -121,39 +137,20 @@
       </div>
     </section>
 
-    <section class="projects-section" id="projects" aria-labelledby="projectsTitle">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow"><span></span> THE PROJECT SHELF</p>
-          <h2 id="projectsTitle">我的作品架</h2>
-          <p>从一个具体问题，看到我做过的尝试。</p>
-        </div>
-        <div class="filters" role="group" aria-label="筛选作品类型">
-          <button type="button" data-filter="featured" aria-pressed="true">精选</button>
-          <button type="button" data-filter="build" aria-pressed="false">Agent 与工程</button>
-          <button type="button" data-filter="play" aria-pressed="false">3D 与互动</button>
-          <button type="button" data-filter="study" aria-pressed="false">数学建模</button>
-          <button type="button" data-filter="life" aria-pressed="false">摄影与校园</button>
-          <button type="button" data-filter="all" aria-pressed="false">全部</button>
-        </div>
-      </div>
-      <p class="results-count" id="resultsCount" aria-live="polite"></p>
-      <div class="project-grid" id="projectGrid"></div>
-      <noscript><p>请开启 JavaScript 浏览作品，或直接访问 <a href="https://github.com/zhongxiaomi06-sudo">我的 GitHub</a>。</p></noscript>
-    </section>
-
     <section class="sources" id="code" aria-labelledby="code-title">
       <div class="section-heading"><div>
         <p class="eyebrow"><span></span> ON GITHUB</p>
         <h2 id="code-title">公开源码</h2>
         <p>按主题查看实现。企业内部代码和个人数据不在这里展示。</p>
       </div><a class="button button-quiet" href="https://github.com/zhongxiaomi06-sudo/zhongxiaomi06-sudo.github.io" target="_blank" rel="noopener">主页源码 ↗</a></div>
-      <details open><summary>Agent、工具与游戏<small>7 个仓库</small></summary><div class="repo-list">
+      <details open><summary>Agent、工具与游戏<small>9 个仓库</small></summary><div class="repo-list">
+        <a href="https://github.com/zhongxiaomi06-sudo/a-igent"><strong>a-igent ↗</strong><small>a-igent</small></a>
+        <a href="https://github.com/zhongxiaomi06-sudo/brainx"><strong>BrainX ↗</strong><small>brainx</small></a>
         <a href="https://github.com/zhongxiaomi06-sudo/maoe" rel="noopener" target="_blank"><strong>MAOE ↗</strong><small>maoe</small></a>
         <a href="https://github.com/zhongxiaomi06-sudo/xianjian-demo" rel="noopener" target="_blank"><strong>弦间 ↗</strong><small>xianjian-demo</small></a>
         <a href="https://github.com/zhongxiaomi06-sudo/xiaoya-desktop-pet" rel="noopener" target="_blank"><strong>小雅 ↗</strong><small>xiaoya-desktop-pet</small></a>
         <a href="https://github.com/zhongxiaomi06-sudo/nietzsche-ai-cinema" rel="noopener" target="_blank"><strong>尼采数字分身 ↗</strong><small>nietzsche-ai-cinema</small></a>
-        <a href="https://github.com/zhongxiaomi06-sudo/vibe_ppt_zxm12138" rel="noopener" target="_blank"><strong>VibePPT ↗</strong><small>vibe_ppt_zxm12138</small></a>
+        <a href="https://github.com/zhongxiaomi06-sudo/vibe_ppt_zxm12138" rel="noopener" target="_blank"><strong>秘语 Miyu ↗</strong><small>vibe_ppt_zxm12138</small></a>
         <a href="https://github.com/zhongxiaomi06-sudo/submet" rel="noopener" target="_blank"><strong>Subnet：暗流 ↗</strong><small>submet</small></a>
         <a href="https://github.com/zhongxiaomi06-sudo/usmexcan-worldcup-2026" rel="noopener" target="_blank"><strong>环球足球赛 2026 ↗</strong><small>usmexcan-worldcup-2026</small></a>
       </div></details>
@@ -165,29 +162,25 @@
         <a href="https://github.com/zhongxiaomi06-sudo/framebound" rel="noopener" target="_blank"><strong>Framebound ↗</strong><small>framebound</small></a>
         <a href="https://github.com/zhongxiaomi06-sudo/photo-alive-studio" rel="noopener" target="_blank"><strong>Photo Alive Studio ↗</strong><small>photo-alive-studio</small></a>
       </div></details>
-      <details><summary>更多 Mini App 与实验<small>11 个仓库</small></summary><div class="repo-list">
-        <a href="https://github.com/zhongxiaomi06-sudo/eazo-five-experiences" rel="noopener" target="_blank"><strong>互动应用合集 ↗</strong><small>eazo-five-experiences</small></a>
+      <details><summary>更多 Mini App 与实验<small>7 个仓库</small></summary><div class="repo-list">
         <a href="https://github.com/zhongxiaomi06-sudo/eazo-scroll-to-space-v2" rel="noopener" target="_blank"><strong>滚动到太空 ↗</strong><small>eazo-scroll-to-space-v2</small></a>
-        <a href="https://github.com/zhongxiaomi06-sudo/keepsake-ticket" rel="noopener" target="_blank"><strong>纪念票根 ↗</strong><small>keepsake-ticket</small></a>
-        <a href="https://github.com/zhongxiaomi06-sudo/ideal-day-lab" rel="noopener" target="_blank"><strong>时间分配 ↗</strong><small>ideal-day-lab</small></a>
-        <a href="https://github.com/zhongxiaomi06-sudo/who-shared-the-year" rel="noopener" target="_blank"><strong>同年人物 ↗</strong><small>who-shared-the-year</small></a>
+        <a href="https://github.com/zhongxiaomi06-sudo/ideal-day-lab-production" rel="noopener" target="_blank"><strong>时间分配 ↗</strong><small>ideal-day-lab-production</small></a>
         <a href="https://github.com/zhongxiaomi06-sudo/who-shared-the-year-atlas" rel="noopener" target="_blank"><strong>历史图谱 ↗</strong><small>who-shared-the-year-atlas</small></a>
         <a href="https://github.com/zhongxiaomi06-sudo/live-birth-globe" rel="noopener" target="_blank"><strong>地球可视化 ↗</strong><small>live-birth-globe</small></a>
         <a href="https://github.com/zhongxiaomi06-sudo/y2k-loop-lab" rel="noopener" target="_blank"><strong>音乐循环 ↗</strong><small>y2k-loop-lab</small></a>
         <a href="https://github.com/zhongxiaomi06-sudo/lipstick-atelier" rel="noopener" target="_blank"><strong>口红调色 ↗</strong><small>lipstick-atelier</small></a>
         <a href="https://github.com/zhongxiaomi06-sudo/eazo-life-elsewhere-now" rel="noopener" target="_blank"><strong>生活场景 ↗</strong><small>eazo-life-elsewhere-now</small></a>
-        <a href="https://github.com/zhongxiaomi06-sudo/academic-paper-reader" rel="noopener" target="_blank"><strong>论文排版 ↗</strong><small>academic-paper-reader</small></a>
       </div></details>
     </section>
 
     <section class="about-strip" id="about" aria-labelledby="aboutTitle">
-      <div class="about-sticker" aria-hidden="true">AI +<br>PLAY</div>
+      <a class="photo-note" aria-label="读苏州选片手记" href="project.html?p=suzhou"><img src="assets/images/moon.svg" loading="lazy" alt="苏州选片手记插画，白墙、树梢与一轮小月亮"></a>
       <div class="about-copy">
         <p class="eyebrow"><span></span> A LITTLE ABOUT ME</p>
-        <h2 id="aboutTitle">工作之外，<br>我喜欢拍照。</h2>
+        <h2 id="aboutTitle">一张照片里，<br>月亮要占多大？</h2>
       </div>
       <div class="about-facts">
-        <p>在苏州拍了一组墙、树、月亮和灯。我喜欢看光线怎么穿过一扇窗，也喜欢琢磨拍摄现场有限的机位能讲出怎样的故事。 <a class="notes-link" href="project.html?p=suzhou">读选片手记 →</a></p>
+        <p>在苏州拍月亮的时候，我把它留得很小。先看见一大片蓝，再顺着树枝找到它。我喜欢那种自己发现了什么的感觉。 <a class="notes-link" href="project.html?p=suzhou">读选片手记 →</a></p>
         <dl>
           <div><dt>学校</dt><dd>宁波大学 · 阳明学院</dd></div>
           <div><dt>年级</dt><dd>本科大二 · 预计 2028 年毕业</dd></div>
@@ -199,9 +192,9 @@
 
   <footer class="site-footer" id="contact">
     <p class="eyebrow"><span></span> SAY HELLO</p>
-    <h2>有个奇怪但有趣的想法？<br>来找我一起做做看。</h2>
+    <h2>你最近在好奇什么？</h2>
     <div class="footer-actions">
-      <a class="button button-primary" href="mailto:zhongxiaomi06@gmail.com">给我发邮件 <span aria-hidden="true">↗</span></a>
+      <a class="button button-primary" href="mailto:zhongxiaomi06@gmail.com">zhongxiaomi06@gmail.com <span aria-hidden="true">↗</span></a>
       <a class="button button-quiet" href="https://github.com/zhongxiaomi06-sudo" target="_blank" rel="noopener">去 GitHub 看看 <span aria-hidden="true">↗</span></a>
     </div>
     <p class="footer-note">钟笑咪 · 宁波 / 北京 · 2026</p>
