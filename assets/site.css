@@ -16,7 +16,7 @@ a:hover,button:hover {color:var(--red)}
 ::selection {color:#151e36;background:#fadb60}
 .skip-link {position:fixed;top:-100px;background:white;padding:8px;z-index:5}
 .skip-link:focus {top:8px}
-.site-header,.hero,.projects-section,.journey,.sources,.about-strip,.site-footer,.detail-main,.detail-footer {width:var(--width);margin-inline:auto}
+.site-header,.hero,.projects-section,.journal,.journey,.sources,.about-strip,.site-footer,.detail-main,.detail-footer {width:var(--width);margin-inline:auto}
 .site-header,.brand,.site-header nav,.actions,.section-heading,.filters,.card-footer,.ticket-header,.ticket-foot,.footer-actions,.detail-links,.detail-nav,.detail-stack {display:flex;align-items:center}
 .site-header,.section-heading,.ticket-header,.ticket-foot,.card-footer,.detail-nav {justify-content:space-between}
 .site-header {padding:24px 0 20px;border-bottom:1px solid var(--ink)}
@@ -64,7 +64,7 @@ html:has(dialog[open]) {overflow:hidden}
 #gachaSummary {font-size:15px}
 .ticket-foot {margin-top:18px;border-top:1px dashed #675e51;padding-top:18px;font-size:15px;font-weight:bold}
 #again {padding:8px 14px}
-.projects-section,.journey,.sources,.about-strip,.site-footer {padding:60px 0 84px;border-top:1px solid var(--ink)}
+.projects-section,.journal,.journey,.sources,.about-strip,.site-footer {padding:60px 0 84px;border-top:1px solid var(--ink)}
 .section-heading {flex-wrap:wrap;gap:22px;margin-bottom:20px}
 .section-heading h2,.about-copy h2,.site-footer h2 {font:700 clamp(32px,3.1vw,47px)/1.3 var(--song);margin-top:10px}
 #projectsTitle {font:400 clamp(34px,4vw,58px)/1.25 var(--hand)}
@@ -191,7 +191,7 @@ html:has(dialog[open]) {overflow:hidden}
   #randomBtn {padding:9px 16px}
   .machine-knob {width:min(100%,410px);justify-self:center}
   .machine-knob span {right:1%;bottom:22%;font-size:18px}
-  .projects-section,.journey,.sources,.about-strip,.site-footer {padding:38px 0 56px}
+  .projects-section,.journal,.journey,.sources,.about-strip,.site-footer {padding:38px 0 56px}
   .journey {gap:38px}
   .project-grid {gap:40px 20px}
   .filters {gap:4px}
@@ -217,3 +217,29 @@ html:has(dialog[open]) {overflow:hidden}
   .intro {font-size:13px}
   .sources summary small {font-size:12px}
 }
+
+/* Sketchbook inserts */
+.notes-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;padding:22px 5px 0}
+.note {--tape:#edb52a85;display:flex;flex-direction:column;position:relative;padding:28px 24px 20px;box-shadow:1px 4px 9px #493a171a;background:repeating-linear-gradient(transparent 0 27px,#45629716 27px 28px),#fffef9;transform:rotate(-1deg);overflow-wrap:anywhere}
+.note::before {content:"";position:absolute;top:-9px;left:38%;width:24%;height:21px;background:var(--tape);transform:rotate(-5deg)}
+.note:nth-child(2) {--tape:#6ba6e077;transform:rotate(1.1deg)}
+.note:nth-child(3) {--tape:#ed765877;transform:rotate(-.6deg)}
+.note time {font:bold 13px/28px var(--mono);color:var(--red);letter-spacing:.09em}
+.note h3 {font:700 22px/28px var(--song);margin:14px 0}
+.note p {font-size:15px;line-height:28px;color:var(--muted);margin-bottom:20px}
+.note small {margin-top:auto;color:var(--blue);font:18px/1.5 var(--hand)}
+.note small::after {content:"↗";float:right;font:22px/1 sans-serif}
+@media(max-width:760px){.notes-grid {grid-template-columns:1fr}}
+@media(max-width:410px){.site-header nav {gap:7px;font-size:12px}.site-header {flex-wrap:wrap;gap:10px}}
+.journal-page {width:var(--width);margin:48px auto 80px}
+.journal-page h1 {font:700 clamp(30px,4vw,46px)/1.35 var(--song);margin:14px 0}
+.journal-page .notes-grid {row-gap:44px}
+.entry {max-width:700px;margin:auto;overflow-wrap:anywhere;line-height:1.95}
+.entry-tags,.entry footer {color:var(--blue);border-bottom:var(--rule);padding-bottom:20px}
+.entry h2 {font:700 25px/1.4 var(--song);margin:36px 0 14px}
+.entry p,.entry ul,.entry ol {margin-block:16px}
+.entry ul,.entry ol {padding-left:1.4em}
+.entry code {font: .9em var(--mono);background:#ebdfbd66;padding:2px}
+.entry pre {overflow:auto;padding:14px;background:#fffdf7}
+.entry footer {border-top:var(--rule);margin-top:50px;padding-top:22px}
+.entry a {text-decoration:underline;text-underline-offset:4px}

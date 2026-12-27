@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -27,6 +29,7 @@
     </a>
     <nav aria-label="主导航">
       <a href="#projects">作品</a>
+      <a href="#journal">日志</a>
       <a href="#experience">经历</a>
       <a href="#about">关于我</a>
       <a href="#contact">联系我 ↗</a>
@@ -80,6 +83,19 @@
       <p class="results-count" id="resultsCount" aria-live="polite"></p>
       <div class="project-grid" id="projectGrid"></div>
       <noscript><p>请开启 JavaScript 浏览作品，或直接访问 <a href="https://github.com/zhongxiaomi06-sudo">我的 GitHub</a>。</p></noscript>
+    </section>
+
+    <section class="journal" id="journal" aria-labelledby="journalTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> FIELD NOTES</p>
+          <h2 id="journalTitle">好奇心日志</h2>
+        </div>
+        <a class="button button-quiet" href="/posts.html">全部日志 ↗</a>
+      </div>
+      <div id="notes" class="notes-grid">
+        {% for post in site.posts limit:3 %}{% include note.html %}{% endfor %}
+      </div>
     </section>
 
     <section class="journey" id="experience" aria-labelledby="exp-title">

@@ -1,0 +1,10 @@
+---
+layout: journal
+---
+<article class="entry">
+  <p class="eyebrow"><time datetime="{{ page.date | date: '%F' }}">{{ page.date | date: '%Y.%m.%d' }}</time> · FIELD NOTES</p>
+  <h1>{{ page.title | escape }}</h1>
+  <p class="entry-tags">{% for tag in page.tags %}#{{ tag | escape }} {% endfor %}</p>
+  {{ content }}
+  <footer><a href="/posts.html">← 全部日志</a> · <a href="/#journal">回到手账</a></footer>
+</article>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · 钟笑咪的好奇心手账</title>
+  <meta name="description" content="{{ page.summary | default: page.title | escape }}">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">钟笑咪</a>
+    <nav aria-label="日志导航"><a href="/#projects">作品</a><a href="/posts.html">全部日志</a><a href="/#journal">回到手账 ↗</a></nav>
+  </header>
+  <main class="journal-page">{{ content }}</main>
+</body>
+</html>
