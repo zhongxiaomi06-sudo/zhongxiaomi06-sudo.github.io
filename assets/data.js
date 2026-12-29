@@ -46,14 +46,14 @@ const PROJECTS = [
   {
     "id": "xianshu",
     "title": "献书",
-    "cn": "AI 互动叙事游戏",
+    "cn": "灯下抉择 · 九回历史叙事游戏",
     "year": "2025",
     "category": "play",
     "role": "项目负责人 · 全栈开发",
     "status": "doc",
     "tone": "yellow",
     "mark": "献",
-    "summary": "走进东晋的护书故事，你的每次选择都会改变人物数值与故事走向。",
+    "summary": "朝廷催着交书，手里的残篇却还没核实。你是东晋的梅颐，要先交出残编，还是再争取一夜？",
     "stack": [
       "互动叙事",
       "HTML5 Video",
@@ -62,11 +62,11 @@ const PROJECTS = [
     ],
     "links": [],
     "brief": [
-      "一款东晋历史题材的互动短视频叙事游戏。玩家的选择会写入 6 维数值系统，并影响后续分支与结局。TTS 版本为角色加入了语音配音。"
+      "我想让玩家亲手做一次编书人的选择。从第一回「征书令」到第九回「献书」，搜求、校勘和撰述都要花去行动机会。手上的材料拿来查证，就少了一份能立刻写进书里的底稿。"
     ],
     "role_detail": [
-      "设计数值追踪、结局分支与收束规则",
-      "搭建 AI 视频生成与角色一致性工作流",
+      "我设计了 12 张抉择牌和分支结局。「假弟之名」能让压力降低两点，也会让你与弟弟梅陶的关系降低两点。",
+      "用压力、信念、真实度、完整度、兄弟关系和学者忠诚度记录选择的后果，配合角色配音推进剧情。",
       "完成视频播放、游戏逻辑与界面开发，并适配桌面和移动端"
     ],
     "featured": true,
@@ -105,14 +105,14 @@ const PROJECTS = [
     "id": "vibe-ppt",
     "image": "assets/images/vibe-ppt.png",
     "title": "秘语 Miyu",
-    "cn": "排版与设计检查引擎",
+    "cn": "本地排版与设计检查引擎 · 0.12.0rc1",
     "year": "2026.12",
     "category": "build",
     "role": "设计引擎开发",
     "status": "tool",
     "tone": "coral",
     "mark": "秘",
-    "summary": "把讲稿排成可编辑的幻灯片，也给海报和网页静态稿检查文字溢出。",
+    "summary": "写一份 Markdown 讲稿，就能得到可编辑的 PowerPoint。想改其中一页，可以保留其余页面再导出。",
     "stack": [
       "Python",
       "PPTX",
@@ -120,25 +120,26 @@ const PROJECTS = [
     ],
     "links": [
       {
-        "label": "早期界面原型",
-        "url": "https://zhongxiaomi06-sudo.github.io/vibe_ppt_zxm12138/",
-        "primary": false
+        "label": "看排版样例",
+        "url": "https://200141.xin/vibe_ppt_zxm12138/",
+        "primary": true
       },
       {
         "label": "GitHub 源码",
         "url": "https://github.com/zhongxiaomi06-sudo/vibe_ppt_zxm12138",
-        "primary": true
+        "primary": false
       }
     ],
     "brief": [
-      "最早的 VibePPT 只演示编辑流程。现在可以在本机导出 PowerPoint，保留页面编号，改一页再导出。"
+      "最早的 VibePPT 用来试验演示文稿的编辑流程。现在的秘语可以在本机生成和修改 PPTX，也能测量海报与静态界面里的文字。网页提供实际导出的样例，本地引擎负责生成。"
     ],
     "role_detail": [
       "从 Markdown 读取内容，保存可继续编辑的 .miyu 项目。",
       "让浏览器测量文字，比较不同构图，记录遮挡与对比度问题。",
       "固定画幅检查不能覆盖弹窗、滚动和跨屏交互。"
     ],
-    "featured": true
+    "featured": true,
+    "playable": true
   },
   {
     "id": "xianjian",
@@ -150,7 +151,7 @@ const PROJECTS = [
     "status": "prize",
     "tone": "coral",
     "mark": "弦",
-    "summary": "把视频、琴谱和三维手型放到同一条时间轴上，慢放时也能逐帧查看按弦位置。",
+    "summary": "把双手动作与琴谱放到同一条时间轴。拖动进度，看看左手在哪一刻换了按弦位置。",
     "stack": [
       "音频分析",
       "逐帧核对",
@@ -158,12 +159,12 @@ const PROJECTS = [
     ],
     "links": [
       {
-        "label": "体验弦间",
-        "url": "https://zhongxiaomi06-sudo.github.io/xianjian-demo/",
+        "label": "试试三维跟练",
+        "url": "https://200141.xin/xianjian-demo/",
         "primary": true
       },
       {
-        "label": "GitHub 源码",
+        "label": "GitHub 演示文件",
         "url": "https://github.com/zhongxiaomi06-sudo/xianjian-demo",
         "primary": false
       }
@@ -174,7 +175,7 @@ const PROJECTS = [
     "role_detail": [
       "我拆分练习流程、调试转谱、抽帧检查接触点，并处理变速和按弦高亮。",
       "我负责产品定义、前端交互与部署，和队友共同完成了获奖作品。",
-      "双手三维重建由团队其他成员负责。仓库提供展示版。"
+      "队友负责双手三维重建。公开版使用 8 秒动作数据与同步谱面，不含原始教学视频和在线转谱服务。"
     ],
     "image": "assets/images/xianjian.webp",
     "featured": true,
@@ -223,7 +224,7 @@ const PROJECTS = [
     "status": "proto",
     "tone": "mint",
     "mark": "球",
-    "summary": "60 秒，踢完一场球。用方向键或 WASD 移动，K / Z 传球，L / X 射门。",
+    "summary": "按空格开始一场 60 秒的比赛。方向键或 WASD 移动，K / Z 传球，L / X 射门。建议用电脑键盘。",
     "stack": [
       "Canvas",
       "键盘交互",
@@ -232,12 +233,12 @@ const PROJECTS = [
     "links": [
       {
         "label": "马上开球",
-        "url": "https://zhongxiaomi06-sudo.github.io/usmexcan-worldcup-2026/",
+        "url": "https://200141.xin/usmexcan-worldcup-2026/",
         "primary": true
       },
       {
         "label": "GitHub 源码",
-        "url": "https://github.com/zhongxiaomi06-sudo/usmexcan-worldcup-2026",
+        "url": "https://github.com/zhongxiaomi06-sudo/usmexcan-worldcup-2026/tree/gh-pages",
         "primary": false
       }
     ],
@@ -320,14 +321,14 @@ const PROJECTS = [
     "id": "maoe",
     "image": "assets/images/maoe.png",
     "title": "MAOE",
-    "cn": "多项目协作与任务编排",
+    "cn": "多项目协作与智能编排",
     "year": "2026.06 – 12",
     "category": "build",
     "role": "工作流设计与原型开发",
     "status": "proto",
     "tone": "yellow",
     "mark": "M",
-    "summary": "多个项目共用一个助手时，怎样让每个任务只读到自己的材料？",
+    "summary": "在 DeepSeek Harness 里登记项目、安排协作、检查交付。再次接手时，先核对上次工作的版本和验证结果。",
     "stack": [
       "DeepSeek Harness",
       "任务调度",
@@ -344,28 +345,28 @@ const PROJECTS = [
       "从拆分任务到并行开发，我把项目登记、模型选择和交付检查放进同一个工作台。"
     ],
     "role_detail": [
-      "按项目登记目录和授权范围，给并行验证分配独立副本。",
-      "记录每轮任务的输入、版本和验收结果，继续工作前核对基线。",
-      "检查静态页面引用的素材，区分文件存在和实际通过交互验收。"
+      "按项目记录目录、模型与授权范围，使用独立副本验证改动。",
+      "接手前先验证原版和运行环境，记录构建结果与诊断信息。",
+      "根据验证结果决定继续、恢复或重新规划。自动检查通过不代表人工验收完成。"
     ],
     "featured": false
   },
   {
     "id": "brainx",
     "title": "BrainX",
-    "cn": "TTC · 招聘决策工作台",
+    "cn": "TTC · 职位决策工作台",
     "year": "2026.08 起",
     "category": "build",
     "role": "Agent 工程实习生 · 产品设计与核心开发",
     "status": "case",
     "tone": "blue",
     "mark": "B",
-    "summary": "顾问修改了候选人资料，怎么知道上一次推荐时看到了什么？",
+    "summary": "招聘顾问今天先跟进哪一个职位？把 CRM、表格和业务群里的线索汇到一起，给每天的优先级排序。",
     "stack": [
       "Node.js",
       "SQLite",
       "飞书",
-      "OpenClaw"
+      "React"
     ],
     "links": [
       {
@@ -375,7 +376,7 @@ const PROJECTS = [
       }
     ],
     "brief": [
-      "接单、寻访和推荐会跨越多轮聊天。BrainX 用岗位、候选人和群聊标识关联上下文，推荐时保留当时的资料快照。"
+      "BrainX 结合 TTC CRM、Felix CSV 和飞书数据，按明确的评分规则为顾问生成每日职位推荐，记录承接、关注和关闭等操作。"
     ],
     "role_detail": [
       "我跟着顾问走了一遍业务流程，把消息里的固定字段和需要模型判断的部分拆开。",
@@ -619,24 +620,30 @@ const PROJECTS = [
       "MediaPipe",
       "手势识别"
     ],
-    "summary": "隔着摄像头，用手势控制三维能量核心，切换展示信息。",
+    "summary": "拖动指尖牵引氢粒子，切换到手势识别或数据展板。公开展厅用示例数据展示制氢趋势。",
     "brief": [
-      "原型把摄像头捕捉到的手部关键点映射到展厅中的交互。"
+      "为展厅设计的三维互动原型。支持鼠标和触摸，在兼容的浏览器里还可以选择启用摄像头。"
     ],
     "role_detail": [
-      "以几何规则区分六类手势，将识别结果用于浏览三维场景。",
-      "展厅以交互演示为主，画面用于说明概念。"
+      "Three.js 绘制三维能量核心，MediaPipe 用于浏览器端手势识别。",
+      "GitHub Pages 版使用本地模拟数据，无需连接展厅数据库。"
     ],
     "links": [
       {
+        "label": "进入互动展厅",
+        "url": "https://200141.xin/hydrogen-ai-nexus/",
+        "primary": true
+      },
+      {
         "label": "GitHub 源码",
         "url": "https://github.com/zhongxiaomi06-sudo/hydrogen-ai-nexus",
-        "primary": true
+        "primary": false
       }
     ],
     "category": "play",
     "status": "proto",
-    "featured": false
+    "featured": false,
+    "playable": true
   },
   {
     "id": "lucky-link",
@@ -651,7 +658,7 @@ const PROJECTS = [
       "Three.js",
       "Web Audio"
     ],
-    "summary": "把配饰投进容器，观察碰撞、同款消除和收藏奖励。",
+    "summary": "把手机链配饰投进托盘，让三个同款碰到一起。每局 60 秒，达标就能解锁下一件挂件。",
     "brief": [
       "手机链的摆放有随机性，游戏需要在物理运动和明确的消除条件之间取得平衡。"
     ],
@@ -822,7 +829,7 @@ const PROJECTS = [
     "status": "proto",
     "tone": "mint",
     "mark": "流",
-    "summary": "七个人在信息不对称的房间里选择合作、质押或背叛。",
+    "summary": "玩家分饰矿工、验证者和子网所有者。有人申报质量，有人打分或举报，还有人决定是否审计，三轮后结算。",
     "stack": [
       "Socket.IO",
       "Express",
@@ -939,14 +946,14 @@ const PROJECTS = [
   {
     "id": "smart-clone-0g",
     "title": "智慧分身",
-    "cn": "个人记忆检索",
+    "cn": "智慧分身 · 个人记忆检索",
     "year": "2026",
     "category": "build",
     "role": "架构与接入探索",
     "status": "proto",
     "tone": "blue",
     "mark": "0G",
-    "summary": "试着把日志、检索与对话连起来，回看一段记忆来自哪里。",
+    "summary": "一句话背后有哪些记录？用虚构的手账片段检索线索，沿着来源读回原文。",
     "stack": [
       "Python",
       "0G",
@@ -954,18 +961,25 @@ const PROJECTS = [
     ],
     "links": [
       {
-        "label": "在线体验",
-        "url": "https://zhongxiaomi06-sudo.github.io/smart-clone-0g/",
+        "label": "试用记忆检索",
+        "url": "https://200141.xin/smart-clone-0g/",
         "primary": true
+      },
+      {
+        "label": "GitHub 源码",
+        "url": "https://github.com/zhongxiaomi06-sudo/smart-clone-0g",
+        "primary": false
       }
     ],
     "brief": [
-      "把日志视作可查询的资料，探索存储与对话之间的边界。"
+      "完整项目用 FastAPI 管理个人记忆，通过 Skill 和 MCP 扩展使用场景。公开体验只在浏览器中检索示例记录，不需要账号和密钥。"
     ],
     "role_detail": [
-      "梳理转写、权限与备份的关系，区分本地与云端路径。"
+      "整理记录、检索和引用之间的关系，让每条结果可以追溯。",
+      "录音转写、模型对话和 0G 集成需要单独部署，公开版不连接这些服务。"
     ],
-    "featured": false
+    "featured": false,
+    "playable": true
   },
   {
     "id": "hackathon",
