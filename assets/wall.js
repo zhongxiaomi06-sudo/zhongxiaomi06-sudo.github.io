@@ -10,7 +10,7 @@
   let filter = valid ? params.get("filter") : "featured";
 
   function renderProjects() {
-    const projects = PROJECTS.filter(p => filter === "all" || (filter === "featured" ? p.featured : p.category === filter));
+    const projects = PROJECTS.filter(p => matchesProjectFilter(p, filter));
     filterButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
     grid.innerHTML = projects.map(project => {
       const link = primaryLink(project);

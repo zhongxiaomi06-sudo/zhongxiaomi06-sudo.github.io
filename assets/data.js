@@ -40,8 +40,62 @@ const PROJECTS = [
       "松手后的余振和乐句让用户既能看见动作，也能听见反馈。"
     ],
     "featured": true,
-    "image": "assets/images/wind-room.webp",
-    "imagePosition": "center 38%"
+    "image": "assets/posters/wind-room.webp",
+    "imagePosition": "center"
+  },
+  {
+    "id": "doodle-drive",
+    "title": "灵魂画车",
+    "cn": "手绘物理驾驶",
+    "year": "2026.12",
+    "category": "play",
+    "role": "抖音兴趣卡 · 玩法与交互开发",
+    "status": "proto",
+    "tone": "yellow",
+    "mark": "灵",
+    "summary": "随手画条弯线，再添两个不太圆的轮子。这辆车能翻过眼前的坡吗？",
+    "stack": [
+      "抖音兴趣卡",
+      "手绘物理驾驶"
+    ],
+    "links": [],
+    "brief": [
+      "我把画笔留在了赛道旁。车卡住的时候，玩家可以回去改一笔，看看问题出在车身还是轮子。"
+    ],
+    "role_detail": [
+      "绘制车身和车轮，进入赛道驾驶，结算后重试或重画。",
+      "另做了 VR 原型，用手柄在空中画车。双眼模拟和头显实测分开记录，目前尚未在 PICO 真机核实。"
+    ],
+    "featured": true,
+    "image": "assets/posters/doodle-drive.webp",
+    "collection": "douyin"
+  },
+  {
+    "id": "riceball-bounce",
+    "title": "饭团弹走了",
+    "cn": "蓄力平台跳跃",
+    "year": "2026.12",
+    "category": "play",
+    "role": "抖音兴趣卡 · 玩法与交互开发",
+    "status": "proto",
+    "tone": "mint",
+    "mark": "饭",
+    "summary": "按住再松手，饭团就弹出去。隔着一道小缝和隔着一条河，手指停留的时间可不一样。",
+    "stack": [
+      "抖音兴趣卡",
+      "蓄力平台跳跃"
+    ],
+    "links": [],
+    "brief": [
+      "一颗饭团只需要一个按钮。我想让玩家用三次起跳，摸清它能跳多远。"
+    ],
+    "role_detail": [
+      "松手时按触摸时长区分大跳和小跳，中途取消不会起跳。",
+      "把卡面的三跳挑战接到八关冒险里，已经获得的进度只合并一次。"
+    ],
+    "featured": true,
+    "image": "assets/posters/riceball-bounce.webp",
+    "collection": "douyin"
   },
   {
     "id": "xianshu",
@@ -70,7 +124,7 @@ const PROJECTS = [
       "完成视频播放、游戏逻辑与界面开发，并适配桌面和移动端"
     ],
     "featured": true,
-    "image": "assets/images/xianshu.svg"
+    "image": "assets/posters/xianshu.webp"
   },
   {
     "id": "suzhou",
@@ -99,11 +153,11 @@ const PROJECTS = [
       "灯 · 从室外的冷色，回到暗木头里的一点暖光。"
     ],
     "featured": true,
-    "image": "assets/images/moon.svg"
+    "image": "assets/posters/suzhou.webp"
   },
   {
     "id": "vibe-ppt",
-    "image": "assets/images/vibe-ppt.png",
+    "image": "assets/posters/vibe-ppt.webp",
     "title": "秘语 Miyu",
     "cn": "本地排版与设计检查引擎 · 0.12.0rc1",
     "year": "2026.12",
@@ -177,22 +231,22 @@ const PROJECTS = [
       "我负责产品定义、前端交互与部署，和队友共同完成了获奖作品。",
       "队友负责双手三维重建。公开版使用 8 秒动作数据与同步谱面，不含原始教学视频和在线转谱服务。"
     ],
-    "image": "assets/images/xianjian.webp",
+    "image": "assets/posters/xianjian.webp",
     "featured": true,
     "playable": true
   },
   {
     "id": "a-igent",
-    "image": "assets/images/a-igent.png",
-    "title": "a-igent",
-    "cn": "从测试生成新手引导",
+    "image": "assets/posters/a-igent.webp",
+    "title": "自动导航",
+    "cn": "a-igent · 网页操作引导",
     "year": "2026.12",
     "category": "build",
     "role": "Web 引导引擎开发",
     "status": "tool",
     "tone": "coral",
     "mark": "点",
-    "summary": "网页多了一步，教程也要重录吗？我让引导直接跟着验收测试更新。",
+    "summary": "把「接下来点哪里」写进网页。跟着高亮一步步操作，页面更新后，引导也能随验收测试一起更新。",
     "stack": [
       "Playwright",
       "CLI",
@@ -206,13 +260,66 @@ const PROJECTS = [
       }
     ],
     "brief": [
-      "在测试里标出任务起点和成功条件。测试通过后，a-igent 把浏览器实际执行的步骤变成页面上的高亮提示。"
+      "最早的版本把教学视频拆成操作提示，获抖音黑客松上海松江站二等奖。后来我把重心放到网页里，让用户在实际操作的地方就能看到下一步。"
     ],
     "role_detail": [
+      "在 Playwright 验收测试里标记起点和成功条件，复用实际走过的操作步骤。",
       "在 MAOE 里，访客可以跟着高亮新建项目、填写想法，再开始梳理。",
       "v0.4 自动嵌入并复验引导，生成和播放都无需调用额外模型。"
     ],
     "featured": true
+  },
+  {
+    "id": "tidebound",
+    "title": "潮汐商会",
+    "cn": "航海谈判桌游",
+    "year": "2026.12",
+    "category": "play",
+    "role": "本地原型开发",
+    "status": "proto",
+    "tone": "coral",
+    "mark": "潮",
+    "summary": "一座港口和一座灯塔，只能留下一个。你会拿什么条件说服对手？",
+    "stack": [
+      "航海谈判桌游",
+      "本地原型"
+    ],
+    "links": [],
+    "brief": [
+      "我想把报价变成可以来回商量的谈判。开出的条件里，哪些值得保留，哪些可以拿来交换？"
+    ],
+    "role_detail": [
+      "围绕港口、灯塔和金币设计报价与让步，让不同角色回应玩家的条件。",
+      "在本地原型里试验文字与语音谈判，对照不同角色的反应。"
+    ],
+    "featured": false,
+    "image": "assets/posters/tidebound.webp"
+  },
+  {
+    "id": "anjing",
+    "title": "安境",
+    "cn": "适老化空间设计",
+    "year": "2026.12",
+    "category": "build",
+    "role": "本地原型开发",
+    "status": "proto",
+    "tone": "blue",
+    "mark": "安",
+    "summary": "一扇门、一段过道、一处高差。把平面图上的疑问带到现场，再一项项核实。",
+    "stack": [
+      "适老化空间设计",
+      "本地原型"
+    ],
+    "links": [],
+    "brief": [
+      "图纸上看起来宽敞的过道，放进家具以后，轮椅还能顺利转过来吗？"
+    ],
+    "role_detail": [
+      "把装修前设计、老房入户评估和养老机构巡检分成三个工作入口。",
+      "本机读取图纸，把需要现场复核的细节单独列出来。"
+    ],
+    "featured": false,
+    "image": "assets/posters/anjing.webp"
   },
   {
     "id": "worldcup",
@@ -249,7 +356,7 @@ const PROJECTS = [
       "用二维画布呈现球场与球员，处理键盘输入和回合计时。",
       "造世界里的三维足球是另一个版本。"
     ],
-    "image": "assets/images/worldcup.webp",
+    "image": "assets/posters/worldcup.webp",
     "featured": false,
     "playable": true
   },
@@ -283,11 +390,234 @@ const PROJECTS = [
       "材料与挑战分别放进配置表，包含 72 种材料与 30 项挑战。",
       "用暂停和单步区分绘制、网格更新与反应规则。"
     ],
-    "image": "assets/images/weird-matter.webp",
+    "image": "assets/posters/weird-matter.webp",
     "featured": false
   },
   {
+    "id": "cookie-magnet-home",
+    "title": "Cookie 的冰箱贴小屋",
+    "cn": "等距立体手作",
+    "year": "2026.12",
+    "category": "play",
+    "role": "抖音兴趣卡 · 移动端适配与交互开发",
+    "status": "proto",
+    "tone": "coral",
+    "mark": "C",
+    "summary": "把房间缩成一张小小的操作台。拖一拖材料，做一枚能贴在冰箱上的纪念品。",
+    "stack": [
+      "抖音兴趣卡",
+      "等距立体手作"
+    ],
+    "links": [],
+    "brief": [
+      "手机屏幕只够两根手指活动，怎么让人知道下一步该碰哪里？"
+    ],
+    "role_detail": [
+      "用 Three.js 几何体搭出六个等距小房间，让镜头跟着制作步骤靠近操作台。",
+      "制作完成后切换正面、侧面和背面，看看刚才做出的厚度。"
+    ],
+    "featured": false,
+    "image": "assets/posters/cookie-magnet-home.webp",
+    "collection": "douyin"
+  },
+  {
+    "id": "forest-pantry",
+    "title": "神奇的储藏室",
+    "cn": "互动故事",
+    "year": "2026.12",
+    "category": "play",
+    "role": "抖音兴趣卡 · 移动端适配与交互开发",
+    "status": "proto",
+    "tone": "blue",
+    "mark": "神",
+    "summary": "有些记忆适合写在纸上，有些适合装进玻璃罐。推开柜门，给它们找个位置。",
+    "stack": [
+      "抖音兴趣卡",
+      "互动故事"
+    ],
+    "links": [],
+    "brief": [
+      "我把一段长故事拆成可以分次走完的小章节。上一次留下的东西，也是下一次回来的理由。"
+    ],
+    "role_detail": [
+      "把四章故事、物件收集和回看串起来。",
+      "卡面保留故事入口，进入完整页面后继续阅读和互动。"
+    ],
+    "featured": false,
+    "image": "assets/posters/forest-pantry.webp",
+    "collection": "douyin"
+  },
+  {
+    "id": "meal-personality",
+    "title": "你的吃饭人格",
+    "cn": "餐桌性格小测",
+    "year": "2026.12",
+    "category": "play",
+    "role": "抖音兴趣卡 · 玩法与交互开发",
+    "status": "proto",
+    "tone": "yellow",
+    "mark": "你",
+    "summary": "点菜先翻甜品页，还是先问大家想吃什么？从 24 个日常选择里，看看自己是哪一种饭搭子。",
+    "stack": [
+      "抖音兴趣卡",
+      "餐桌性格小测"
+    ],
+    "links": [],
+    "brief": [
+      "我想把结果做成一本能翻回去的小杂志，让人看到自己的选择怎样组成最后的画像。"
+    ],
+    "role_detail": [
+      "将回答映射到 12 种吃饭人格，展示主要倾向和次要倾向。",
+      "卡面与结果页接续答题进度，支持回看和重测。"
+    ],
+    "featured": false,
+    "image": "assets/posters/meal-personality.webp",
+    "collection": "douyin"
+  },
+  {
+    "id": "nest",
+    "title": "温控雪巢",
+    "cn": "温度模拟",
+    "year": "2026.12",
+    "category": "play",
+    "role": "抖音兴趣卡 · 移动端适配与交互开发",
+    "status": "proto",
+    "tone": "mint",
+    "mark": "温",
+    "summary": "在冷杉林的冬夜里转动温控盘，看看冰霜、树皮和窝里的雏鸟会先发生什么变化。",
+    "stack": [
+      "抖音兴趣卡",
+      "温度模拟"
+    ],
+    "links": [],
+    "brief": [
+      "温度只差一点时，画面也应该只变一点。"
+    ],
+    "role_detail": [
+      "用连续的温度变化控制积雪消融和树皮显露的程度。",
+      "让雏鸟和周围环境一起反馈冷热，把注意力留在鸟巢上。"
+    ],
+    "featured": false,
+    "image": "assets/posters/nest.webp",
+    "collection": "douyin"
+  },
+  {
+    "id": "alice-garden",
+    "title": "爱丽丝：门外的花园",
+    "cn": "三维场景解谜",
+    "year": "2026.12",
+    "category": "play",
+    "role": "抖音兴趣卡 · 移动端适配与交互开发",
+    "status": "proto",
+    "tone": "coral",
+    "mark": "爱",
+    "summary": "门就在眼前，桌面却高得够不着。先看看房间里有哪些东西可以碰。",
+    "stack": [
+      "抖音兴趣卡",
+      "三维场景解谜"
+    ],
+    "links": [],
+    "brief": [
+      "同一间房间，换一个视点，线索就会变得很不一样。"
+    ],
+    "role_detail": [
+      "在棋盘格地面、木门和高桌之间安排三个可互动的物件。",
+      "卡面负责引出冒险，完整场景承接五个阶段和故事结局。"
+    ],
+    "featured": false,
+    "image": "assets/posters/alice-garden.webp",
+    "collection": "douyin"
+  },
+  {
+    "id": "vibe-coder-bingo",
+    "title": "Vibe Coder 宾果卡",
+    "cn": "程序员连线游戏",
+    "year": "2026.12",
+    "category": "play",
+    "role": "抖音兴趣卡 · 玩法与交互开发",
+    "status": "proto",
+    "tone": "blue",
+    "mark": "V",
+    "summary": "那些写代码时说过的话，能不能在一张宾果卡上连成一线？",
+    "stack": [
+      "抖音兴趣卡",
+      "程序员连线游戏"
+    ],
+    "links": [],
+    "brief": [
+      "把程序员之间会心一笑的时刻，做成一张朋友间可以互相对照的小卡。"
+    ],
+    "role_detail": [
+      "整理 48 条中文文案，点亮符合自己经历的格子。",
+      "连线时给出反馈，也可以重置后再玩一局。"
+    ],
+    "featured": false,
+    "image": "assets/posters/vibe-coder-bingo.webp",
+    "collection": "douyin"
+  },
+  {
+    "id": "burrow",
+    "title": "地底挖掘",
+    "cn": "地下探索",
+    "year": "2026.12",
+    "category": "play",
+    "role": "抖音兴趣卡 · 移动端适配与交互开发",
+    "status": "proto",
+    "tone": "yellow",
+    "mark": "地",
+    "summary": "从一整面崖壁开始，一下一下挖开泥土。洞口越来越深，下一步往哪里走？",
+    "stack": [
+      "抖音兴趣卡",
+      "地下探索"
+    ],
+    "links": [],
+    "brief": [
+      "第一次点下去，就应该能看到这一下留下的痕迹。"
+    ],
+    "role_detail": [
+      "卡面让每次点按对应一次挖掘，保留已挖计数。",
+      "把进洞探索放进独立页面，给地下场景留出完整的操作空间。"
+    ],
+    "featured": false,
+    "image": "assets/posters/burrow.webp",
+    "collection": "douyin"
+  },
+  {
+    "id": "ideal-day",
+    "title": "理想的一天",
+    "cn": "时间分配实验",
+    "year": "2026.12",
+    "category": "play",
+    "role": "抖音兴趣卡 · 移动端适配与交互开发",
+    "status": "proto",
+    "tone": "mint",
+    "mark": "理",
+    "summary": "一天只有 24 小时。先把最舍不得放弃的那一段留给自己，再来分配剩下的时间。",
+    "stack": [
+      "抖音兴趣卡",
+      "时间分配实验"
+    ],
+    "links": [
+      {
+        "label": "早期网页实验 · GitHub",
+        "url": "https://github.com/zhongxiaomi06-sudo/ideal-day-lab-production",
+        "primary": false
+      }
+    ],
+    "brief": [
+      "我把一整天铺成一枚可以拨动的日晷，让一个选择挤掉另一个选择的过程变得可见。"
+    ],
+    "role_detail": [
+      "用环形刻度表现时间份额，先在卡面选出最在意的时段。",
+      "从早期网页实验延伸到抖音兴趣卡，保留同一主题的两个版本。"
+    ],
+    "featured": false,
+    "image": "assets/posters/ideal-day.webp",
+    "collection": "douyin"
+  },
+  {
     "id": "xiaoya",
+    "image": "assets/posters/xiaoya.webp",
     "title": "小雅",
     "cn": "macOS 桌面宠物",
     "year": "2026",
@@ -319,7 +649,7 @@ const PROJECTS = [
   },
   {
     "id": "maoe",
-    "image": "assets/images/maoe.png",
+    "image": "assets/posters/maoe.webp",
     "title": "MAOE",
     "cn": "多项目协作与智能编排",
     "year": "2026.06 – 12",
@@ -353,6 +683,7 @@ const PROJECTS = [
   },
   {
     "id": "brainx",
+    "image": "assets/posters/brainx.webp",
     "title": "BrainX",
     "cn": "TTC · 职位决策工作台",
     "year": "2026.08 起",
@@ -387,6 +718,7 @@ const PROJECTS = [
   },
   {
     "id": "ai-workflow",
+    "image": "assets/posters/ai-workflow.webp",
     "title": "ai-workflow",
     "cn": "编程任务调度与复核",
     "year": "2026.06 起",
@@ -414,6 +746,7 @@ const PROJECTS = [
   },
   {
     "id": "lingxi",
+    "image": "assets/posters/lingxi.webp",
     "title": "灵犀",
     "cn": "三城联动黑客松 · 宁波场三等奖",
     "year": "2026.10–12",
@@ -451,6 +784,7 @@ const PROJECTS = [
   },
   {
     "id": "robot-lab",
+    "image": "assets/posters/robot-lab.webp",
     "title": "机器人实验",
     "cn": "东方理工实验室 · 灵巧手方向",
     "role": "研究实习 · 实验测试与数据整理",
@@ -477,6 +811,7 @@ const PROJECTS = [
   },
   {
     "id": "bank-review",
+    "image": "assets/posters/bank-review.webp",
     "title": "账户风险复核",
     "cn": "金融科技 · 需求与验证方案",
     "role": "需求访谈与方案整理",
@@ -503,6 +838,7 @@ const PROJECTS = [
   },
   {
     "id": "finance-eval",
+    "image": "assets/posters/finance-eval.webp",
     "title": "金融 AI 产品评测",
     "cn": "研究工具 · 一致性检查",
     "role": "产品试用与问题复现",
@@ -529,6 +865,7 @@ const PROJECTS = [
   },
   {
     "id": "kinex",
+    "image": "assets/posters/kinex.webp",
     "title": "KINE//X",
     "cn": "三维动作跟练",
     "role": "运动交互项目记录",
@@ -555,6 +892,7 @@ const PROJECTS = [
   },
   {
     "id": "wowland",
+    "image": "assets/posters/wowland.webp",
     "title": "WowLand",
     "cn": "抖音校园 · 宁波大学站",
     "year": "2026.10–11",
@@ -581,6 +919,7 @@ const PROJECTS = [
   },
   {
     "id": "hydrogen",
+    "image": "assets/posters/hydrogen.webp",
     "title": "氢能互动展厅",
     "cn": "手势控制的三维信息展示",
     "role": "空间交互项目记录",
@@ -619,6 +958,7 @@ const PROJECTS = [
   },
   {
     "id": "lucky-link",
+    "image": "assets/posters/lucky-link.webp",
     "title": "Lucky Link",
     "cn": "手机链碰撞与消除",
     "role": "互动游戏项目记录",
@@ -651,6 +991,7 @@ const PROJECTS = [
   },
   {
     "id": "framebound",
+    "image": "assets/posters/framebound.webp",
     "title": "Framebound",
     "cn": "本地影片手帐",
     "role": "影像工具项目记录",
@@ -683,6 +1024,7 @@ const PROJECTS = [
   },
   {
     "id": "photo-alive",
+    "image": "assets/posters/photo-alive.webp",
     "title": "Photo Alive Studio",
     "cn": "照片动效工作室",
     "role": "eazo 影像交互",
@@ -715,6 +1057,7 @@ const PROJECTS = [
   },
   {
     "id": "microgrid",
+    "image": "assets/posters/microgrid.webp",
     "title": "微网购电与储能",
     "cn": "数学建模 · 2026 国赛 C 题",
     "year": "2026",
@@ -741,6 +1084,7 @@ const PROJECTS = [
   },
   {
     "id": "credit",
+    "image": "assets/posters/credit.webp",
     "title": "企业信贷决策",
     "cn": "金融工程 · 2020 国赛 C 题复练",
     "year": "历年题",
@@ -766,33 +1110,8 @@ const PROJECTS = [
     "featured": false
   },
   {
-    "id": "battery",
-    "title": "手机续航预测",
-    "cn": "数学建模 · 2026 MCM A 题",
-    "year": "2026",
-    "category": "study",
-    "role": "赛题研究记录",
-    "status": "study",
-    "tone": "coral",
-    "mark": "时",
-    "summary": "同一块手机电池，为什么换一种使用方式，剩余时间就会不同？",
-    "stack": [
-      "负载建模",
-      "数值积分",
-      "敏感性分析"
-    ],
-    "links": [],
-    "brief": [
-      "把使用场景转换成随时间变化的负载，再联合电路与温度模型估计手机可以继续运行多久。"
-    ],
-    "role_detail": [
-      "从使用状态的切换观察耗电速度。",
-      "比较关机条件和参数改变对预测值的影响。"
-    ],
-    "featured": false
-  },
-  {
     "id": "submet",
+    "image": "assets/posters/submet.webp",
     "title": "Subnet：暗流",
     "cn": "多人经济博弈",
     "year": "2025–26",
@@ -824,6 +1143,7 @@ const PROJECTS = [
   },
   {
     "id": "nietzsche",
+    "image": "assets/posters/nietzsche.webp",
     "title": "尼采数字分身",
     "cn": "角色对话与电影卡片",
     "year": "2026",
@@ -855,15 +1175,16 @@ const PROJECTS = [
   },
   {
     "id": "eazo",
+    "image": "assets/posters/eazo.webp",
     "title": "Eazo 互动实验",
-    "cn": "影像、时间与空间",
+    "cn": "从城市街道到近地轨道",
     "year": "2026.08–10",
     "category": "play",
     "role": "Mini App 开发实习生",
     "status": "proto",
     "tone": "blue",
     "mark": "玩",
-    "summary": "滑动屏幕，从街道一路升到近地轨道。换个场景，试着重新分配一天的时间。",
+    "summary": "向上滑一滑，街角慢慢缩小，直到能看见地球的弧线。再换个经纬度，看看别处的人怎样生活。",
     "stack": [
       "TypeScript",
       "移动交互",
@@ -873,11 +1194,6 @@ const PROJECTS = [
       {
         "label": "滚动到太空",
         "url": "https://github.com/zhongxiaomi06-sudo/eazo-scroll-to-space-v2",
-        "primary": false
-      },
-      {
-        "label": "时间分配",
-        "url": "https://github.com/zhongxiaomi06-sudo/ideal-day-lab-production",
         "primary": false
       },
       {
@@ -907,16 +1223,17 @@ const PROJECTS = [
       }
     ],
     "brief": [
-      "Scroll to Space 用滚动表现高度的变化，Ideal Day Lab 让人重新安排一天，Life Elsewhere, Now 用模拟场景对比各地的生活。"
+      "我在小屏幕上试了两种尺度的切换。Scroll to Space 让人沿高度观察地球，Life Elsewhere, Now 则用模拟场景对比各地的生活。"
     ],
     "role_detail": [
       "从主题拆解开始，设计单场景反馈并适配移动端。",
-      "为这三个应用分别整理可复用的 Skill，把空间尺度叙事、时间安排和生活场景比较写进各自仓库。"
+      "分别整理空间叙事与生活场景比较的设计过程，让下一次交互实验可以复用。"
     ],
     "featured": false
   },
   {
     "id": "smart-clone-0g",
+    "image": "assets/posters/smart-clone-0g.webp",
     "title": "智慧分身",
     "cn": "智慧分身 · 个人记忆检索",
     "year": "2026",
@@ -955,6 +1272,7 @@ const PROJECTS = [
   },
   {
     "id": "hackathon",
+    "image": "assets/posters/hackathon.webp",
     "title": "宁波 AI 黑客松",
     "cn": "高校与企业合作方案",
     "year": "2025–26",
@@ -980,6 +1298,7 @@ const PROJECTS = [
   },
   {
     "id": "workshop",
+    "image": "assets/posters/workshop.webp",
     "title": "AIGC Workshop",
     "cn": "高校创意短片课程",
     "year": "2025",
@@ -1005,6 +1324,7 @@ const PROJECTS = [
   },
   {
     "id": "my-memory",
+    "image": "assets/posters/my-memory.webp",
     "title": "跨平台 Agent 记忆",
     "cn": "Git 版本化记忆系统",
     "year": "2025–26",
@@ -1030,38 +1350,11 @@ const PROJECTS = [
       "用版本历史支持差异查看与回滚"
     ],
     "featured": false
-  },
-  {
-    "id": "video-guide",
-    "title": "视频转教程 Agent",
-    "cn": "抖音黑客松 · 二等奖",
-    "year": "上海松江站",
-    "category": "build",
-    "role": "交互式教程项目",
-    "status": "prize",
-    "tone": "coral",
-    "mark": "点",
-    "summary": "把教学视频一键转成分步教程。用户跟着提示操作，少在视频和应用之间来回切换。",
-    "stack": [
-      "视频抽帧",
-      "步骤拆解",
-      "界面高亮"
-    ],
-    "links": [],
-    "brief": [
-      "我想解决一个很具体的问题。视频教到第三步，手机还停在第一步，用户只好反复暂停、回看、切换应用。"
-    ],
-    "role_detail": [
-      "从视频里找出关键画面，把连续操作拆成可以逐项跟随的步骤。",
-      "按操作顺序给出下一步提示，尝试用界面高亮标出目标控件。",
-      "该项目获抖音黑客松上海松江站二等奖。"
-    ],
-    "featured": false
   }
 ];
 
 const STATUS_LABEL = { doc: "项目记录", case: "实践记录", proto: "项目原型", tool: "个人工具", award: "团队获奖", prize: "竞赛获奖", study: "建模笔记", plan: "方案", note: "摄影手记" };
-const CATEGORY_LABEL = { featured: "精选", build: "Agent 与工程", play: "好玩的", study: "数学建模", life: "摄影与校园", all: "全部" };
+const CATEGORY_LABEL = { featured: "精选", build: "Agent 与工程", play: "好玩的", douyin: "抖音兴趣卡", study: "数学建模", life: "摄影与校园", all: "全部" };
 
 function primaryLink(project) {
   return project.links.find((link) => link.primary) || project.links[0];
@@ -1084,7 +1377,6 @@ const motifs = {
   "photo-alive":'<path d="M18 47h38l13-21h53l13 21h43v87H18Z" fill="var(--paper)"/><circle cx="99" cy="88" r="36" fill="var(--spot)"/><circle cx="99" cy="88" r="19"/><path d="M35 66h16M163 13v19m-10-9h20"/>',
   microgrid:'<path d="M90 14h48l-31 51h45L63 151l27-62H50Z" fill="var(--spot)"/><path d="M15 30l26 17M12 111l21-9m126-62 22-12m-24 76 27 15"/>',
   credit:'<path d="M35 40h130m-65-22v116M63 137h74M46 40 13 100h67ZM155 40l30 60h-60Z"/><path d="M13 100q30 47 67 0Zm112 0q30 47 60 0Z" fill="var(--spot)"/>',
-  battery:'<rect x="17" y="44" width="156" height="78" rx="12"/><path d="M173 64h16v38h-16M42 65v36m26-36v36m26-36v36" stroke-width="12"/><circle cx="141" cy="62" r="38" fill="var(--spot)"/><path d="M141 39v24l18 12"/>',
   submet:'<path d="M100 7l65 36v74l-65 36-65-36V43ZM35 43l130 74m0-74L35 117M100 7v146"/><circle cx="100" cy="80" r="22" fill="var(--spot)"/>',
   nietzsche:'<path d="M5 80q89-104 190 0Q103 184 5 80Z" fill="var(--paper)"/><circle cx="100" cy="80" r="43" fill="var(--spot)"/><circle cx="100" cy="80" r="18" fill="var(--ink)"/><circle cx="112" cy="66" r="9" fill="var(--paper)" stroke="none"/>',
   eazo:'<circle cx="100" cy="80" r="54" fill="var(--spot)"/><ellipse cx="100" cy="80" rx="98" ry="17" transform="rotate(-24 100 80)"/><path d="M31 14v28M17 28h28m121 80v30m-15-15h30"/>',
@@ -1092,18 +1384,22 @@ const motifs = {
   hackathon:'<path d="M48 48 11 80l37 32m104-64 37 32-37 32M115 18 83 142" stroke-width="14"/><path d="M134 110v35m-17-18h35" stroke="var(--spot)"/>',
   workshop:'<path d="M21 60h158v77H21Z" fill="var(--paper)"/><path d="M21 60 17 32 166 8l5 27Z" fill="var(--spot)"/><path d="M40 29l23 23m16-29 23 23m14-29 23 23M37 85h125M37 112h69"/>',
   "my-memory":'<path d="M58 19v118M149 35q0 55-91 63"/><circle cx="58" cy="22" r="15" fill="var(--paper)"/><circle cx="58" cy="134" r="15" fill="var(--paper)"/><circle cx="149" cy="32" r="19" fill="var(--spot)"/>',
-  "video-guide":'<rect x="17" y="20" width="161" height="106" rx="8"/><path fill="var(--spot)" d="M76 42l51 30-51 26Z"/><path d="M125 87l15 61 13-18 20 20 11-11-20-20 21-6Z" fill="var(--paper)"/>'
 };
 
 function coverHTML(project, options = {}) {
   const loading = options.eager ? "eager" : "lazy";
   const priority = options.eager ? ' fetchpriority="high"' : "";
   if (project.image) {
-    return `<div class="cover-image tone-${project.tone}"><img src="${project.image}" alt="${project.title}${project.id === 'suzhou' ? '手记插画' : '项目封面'}" loading="${loading}"${priority} style="object-position:${project.imagePosition || "center"}"></div>`;
+    return `<div class="cover-image tone-${project.tone}"><img src="${project.image}" alt="${project.title}${project.id === 'suzhou' ? '手记概念插画' : '概念海报'}" loading="${loading}"${priority} style="object-position:${project.imagePosition || "center"}"></div>`;
   }
   const motif = motifs[project.id];
   const artwork = motif
     ? `<svg viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${motif}</svg>`
     : `<span class="fallback-mark">${project.mark}</span>`;
   return `<div class="cover-fallback tone-${project.tone}" aria-hidden="true">${artwork}</div>`;
+}
+
+function matchesProjectFilter(p, filter) {
+  if (filter === "featured") return p.featured;
+  return filter === "all" || p.category === filter || p.collection === filter;
 }

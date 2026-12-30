@@ -1,6 +1,7 @@
 (function () {
   const main = document.getElementById("main");
-  const id = new URLSearchParams(location.search).get("p");
+  const requested = new URLSearchParams(location.search).get("p");
+  const id = requested === "video-guide" ? "a-igent" : requested;
   const index = PROJECTS.findIndex((project) => project.id === id);
 
   if (index < 0) {
@@ -19,7 +20,7 @@
   const project = PROJECTS[index];
   const from = new URLSearchParams(location.search).get("from");
   const filter = Object.hasOwn(CATEGORY_LABEL, from) ? from : (project.featured ? "featured" : project.category);
-  const group = PROJECTS.filter(p => filter === "all" || (filter === "featured" ? p.featured : p.category === filter));
+  const group = PROJECTS.filter(p => matchesProjectFilter(p, filter));
   const list = group.includes(project) ? group : PROJECTS;
   const here = list.indexOf(project);
   const previous = list[(here - 1 + list.length) % list.length];
@@ -41,7 +42,7 @@
           <p class="detail-cn">${project.cn}</p>
           <p class="detail-summary">${project.summary}</p>
           <div class="detail-stack">${project.stack.map((item) => `<span>${item}</span>`).join("")}</div>
-          <div class="detail-links">${links}</div>
+          <small style="display:block;margin:12px 0;color:#695e51">封面为 AI 概念插画</small><div class="detail-links">${links}</div>
           ${project.links.length ? "" : '<p class="detail-empty">欢迎通过邮件交流。</p>'}
           <dl class="detail-meta"><div><dt>项目记录</dt><dd>${project.role}</dd></div><div><dt>时间 / 场次</dt><dd>${project.year}</dd></div></dl>
         </div>
