@@ -450,34 +450,6 @@ const PROJECTS = [
     "featured": false
   },
   {
-    "id": "jiachi",
-    "title": "招聘数据复核",
-    "cn": "嘉驰国际 · 招聘工作台",
-    "year": "2026.11.10 入职",
-    "category": "build",
-    "role": "Agent 产品经理（实习）",
-    "status": "case",
-    "tone": "mint",
-    "mark": "核",
-    "summary": "当搜索结果看起来像答案，怎样区分证据充分、缺少来源和页面打不开？",
-    "stack": [
-      "数据质量",
-      "OCR 评测",
-      "人工复核"
-    ],
-    "links": [],
-    "brief": [
-      "人才寻访需要逐项追溯依据。姓名匹配并不能说明其余字段也有足够证据。我参与复核，分开记录证据不足和访问受阻的情况。"
-    ],
-    "role_detail": [
-      "逐项检查公开资料与字段的对应关系，保留需要人工判断的记录。",
-      "对比两种 OCR 方案，用词错误率、耗时和双栏阅读顺序判断文档识别效果。",
-      "核对批量导入时，把原件、解析条目和最终档案分开计数。针对扫描件拆分、同名和缺少映射的情况，保留人工复核项。",
-      "参与改进部署脚本，为中断的下载增加续传，并保留可回滚的历史版本。"
-    ],
-    "featured": false
-  },
-  {
     "id": "robot-lab",
     "title": "机器人实验",
     "cn": "东方理工实验室 · 灵巧手方向",
@@ -1101,7 +1073,6 @@ const motifs = {
   brainx: '<circle cx="100" cy="80" r="65"/><circle cx="100" cy="80" r="44"/><circle cx="100" cy="80" r="23" fill="var(--spot)"/><path d="M100 80l57-52 3-17 33-6-10 18 9 8-32 4Z" fill="var(--paper)"/>',
   "ai-workflow": '<path d="M28 84h38l37-40h69M66 84l37 39h69"/><rect x="9" y="63" width="40" height="40" fill="var(--spot)"/><circle cx="167" cy="43" r="22"/><path d="M167 99l24 24-24 24-24-24Z"/>',
   lingxi:'<path d="M48 60L40 9l40 35h47l36-33-9 51q38 68-48 73T48 60Z" fill="var(--paper)"/><rect x="54" y="68" width="97" height="42" rx="19" fill="var(--ink)"/><path d="M80 83v10m45-10v10" stroke="var(--spot)" stroke-width="9"/><path d="M15 58v22M4 69h22m159 33v26m-13-13h26"/>',
-  jiachi:'<path d="M30 28h110v110H30zM50 54h68M50 77h59M50 102h36"/><circle cx="133" cy="83" r="40" fill="var(--paper)"/><path d="M161 113l28 30" stroke-width="12"/><path d="M112 83l13 14 27-28" stroke="var(--spot)" stroke-width="9"/>',
   "robot-lab":'<path d="M69 133l-36-48q-5-19 15-13l21 21V31q8-15 17 0v40V17q10-17 19 0v49-43q12-15 19 1v50-28q9-14 17 0v64l-16 23v13H70Z" fill="var(--paper)"/><circle cx="102" cy="104" r="18" fill="var(--spot)"/><path d="M70 51h16m1-14h17m2 9h17m2 14h15m-38 62v22"/>',
   "bank-review":'<path d="M27 46l72-36 72 36Z" fill="var(--spot)"/><path d="M28 127h144M18 141h164M48 61v50m35-50v50m34-50v50m34-50v50" stroke-width="10"/>',
   "finance-eval":'<path d="M20 22v114h166M49 112V78m34 34V51m34 61V67m33 45V36" stroke-width="10"/><path d="M28 59l53-34 36 17 49-29m-25-2 27 1-7 22" stroke="var(--spot)"/>',
